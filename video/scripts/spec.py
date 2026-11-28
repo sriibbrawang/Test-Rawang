@@ -51,6 +51,13 @@ SEQ=[
 ("CLIP",V("143536"),172,179,0.8,True,None,[(173,175,"Opah makin sayu..."),(175,179,"makin pilu.")]),
 # Diah
 ("CLIP",V("144821"),0,9.5,1,False,"Aunty Diah",[(0,2,"Saya cakap dengan Aunty Ain dulu ke?"),(2,8,"Aunty Ain last!")]),
+("CLIP","../raw2/diah.mp4",57,69,0.95,True,None,[(57,63,"Tak senang jumpa orang macam awak."),(63,69,"Tak kerja sama-sama buat saya sedih.")]),
+("CLIP","../raw2/diah.mp4",69,87,0.95,True,None,[(69,76,"Bila dapat tahu, of course it's great news."),(76,82,"Tapi sebenarnya, saya sedih."),(82,85,"Saya fikir, kenapa?"),(85,87,"Kenapa tinggalkan saya?")]),
+("CLIP","../raw2/diah.mp4",111,134,0.95,True,None,[(111,118,"Bila dapat tahu awak jadi principal,"),(118,122,"saya lagi rasa happy."),(122,127,"Saya betul-betul gembira untuk awak."),(127,132,"Selamat untuk awak dan anak-anak awak."),(132,134,"Saya sayang sangat-sangat.")]),
+("CLIP","../raw2/diah.mp4",134,142,0.9,True,None,[(134,142,"Saya minta maaf...")]),
+("CLIP","../raw2/diah.mp4",156,170,0.95,True,None,[(156,162,"Masa sakit hati pun, you still cakap dengan saya."),(162,169,"Terima kasih sebab terima saya.")]),
+("CLIP","../raw2/diah.mp4",171,193,0.95,True,None,[(171,175,"Tak sangka boleh masuk Brainy Bunch."),(175,182,"Mungkin awak fikir, it's just a job."),(182,188,"Tapi benda tu yang mengubah saya."),(188,191,"Stay sini hampir 5 tahun."),(191,193,"Terima kasih banyak.")]),
+("CLIP","../raw2/diah.mp4",193,208,1,False,None,[(193,196,"Jaga diri dan berjaya."),(196,201,"Nanti kalau kahwin, jemput!"),(201,204,"Kita tetap berhubung."),(204,206,"Bye bye Ommi. Saya sayang awak."),(206,208,"Bye bye.")]),
 # Anis
 ("CARD","c_anis.mp4"),
 # Bloopers

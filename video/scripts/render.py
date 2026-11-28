@@ -22,7 +22,7 @@ AOUT=["-c:a","aac","-b:a","160k","-ar","48000","-ac","2"]
 VOUT=["-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-r","30"]
 segs=[]; timeline=[]; t=0
 for i,item in enumerate(SEQ):
-    import hashlib; out=f"{P}/seg/"+hashlib.md5(repr(item).encode()).hexdigest()[:12]+".mp4"
+    import hashlib; out=f"{P}/seg/"+hashlib.md5((repr(item)+("flip2" if "raw2" in repr(item) else "")).encode()).hexdigest()[:12]+".mp4"
     if item[0]=="CARD":
         if not os.path.exists(out):
             run(["ffmpeg","-nostdin","-y","-i",f"{P}/{item[1]}","-vf","fps=30,format=yuv420p","-af","aresample=48000,volume=0.8"]+VOUT+AOUT+[out])
@@ -42,7 +42,7 @@ for i,item in enumerate(SEQ):
             for s,e,tx in subs:
                 s0=max(0,(s-a)/sp); e0=min(d-0.05,(e-a)/sp)
                 if e0>s0: f.write(f"Dialogue: 0,{ts(s0)},{ts(e0)},Default,,0,0,0,,{tx}\n")
-        vf=["scale=1080:1920:force_original_aspect_ratio=increase","crop=1080:1920","fps=30",f"setpts=(PTS-STARTPTS)/{sp}"]
+        vf=(["hflip"] if "raw2" in src else [])+["scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos","crop=1080:1920","fps=30",f"setpts=(PTS-STARTPTS)/{sp}"]
         if sad: vf+=["eq=saturation=0.86:contrast=1.04:brightness=0.01","colorbalance=rs=0.05:gs=0.01:bs=-0.05:rm=0.03:bm=-0.03","vignette=angle=PI/4.5"]
         else: vf+=["eq=saturation=1.04","colorbalance=rm=0.02:bm=-0.02"]
         if name:
