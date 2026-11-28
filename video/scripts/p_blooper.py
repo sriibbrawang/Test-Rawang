@@ -1,0 +1,2 @@
+PAGES=["Bloopers"]
+CENTER=[True]
