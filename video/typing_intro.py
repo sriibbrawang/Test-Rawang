@@ -3,8 +3,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 exec(open(sys.argv[2]).read())
 W,H,FPS=1920,1080,30
 OUT=sys.argv[1]; random.seed(3); np.random.seed(3)
-FONT=ImageFont.truetype("/usr/share/fonts/X11/Type1/c0419bt_.pfb",50)
-SIZE=FONT.size; CW=FONT.getlength("M"); LH=int(SIZE*1.5); MAXC=int(1400//CW)
+FONT=ImageFont.truetype("/usr/share/fonts/X11/Type1/c0419bt_.pfb",40)
+SIZE=FONT.size; CW=FONT.getlength("M"); LH=int(SIZE*1.45); MAXC=int(1400//CW)
 # ---- crumpled paper ----
 ys,xs=np.mgrid[0:H,0:W].astype(np.float32)
 h=np.zeros((H,W),np.float32)
@@ -63,18 +63,23 @@ frame=0; clicks=[]
 def emit(b,k=1):
     global frame
     for _ in range(k): proc.stdin.write(b); frame+=1
-CPS=float(sys.argv[3]) if len(sys.argv)>3 else 100
+CPS=float(sys.argv[3]); HOLD=float(sys.argv[4])
 emit(BG.tobytes(),6)
 for pi,t in enumerate(PAGES):
-    pos=layout(t, pi==0 or pi>=8)
-    total=sum(len(l) for *_,l in pos)+len(pos)-1
-    nfr=max(6,int(round(total/CPS*FPS)))
-    for k in range(nfr):
-        n=int(total*(k+1)/nfr); emit(render(pos,n,True))
-        clicks.append(frame/FPS)
-    hold=int((0.45+total/1200)*FPS)
-    for k in range(hold): emit(render(pos,total,(k//8)%2==0))
-    fd=7
+    pos=layout(t, CENTER[pi])
+    flat="\n".join(l for *_,l in pos); total=len(flat)
+    t0=frame/FPS; times=[]; tc=t0
+    for ch in flat:
+        tc+=1/CPS
+        if ch in ".": tc+=0.12
+        times.append(tc)
+    i=0
+    while frame/FPS<times[-1]:
+        while i<len(times) and times[i]<=frame/FPS: i+=1
+        emit(render(pos,i,True)); clicks.append(frame/FPS)
+    hold=int(HOLD*FPS)
+    for k in range(hold): emit(render(pos,total,(k//12)%2==0))
+    fd=10
     for k in range(fd): emit(render(pos,total,False,1-(k+1)/fd))
 emit(BG.tobytes(),6)
 proc.stdin.close(); proc.wait()
