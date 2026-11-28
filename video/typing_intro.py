@@ -59,7 +59,7 @@ def render(pos,n,cursor,alpha=1.0):
     im.paste(Image.new("RGB",(W,H),INK),(0,0),lay)
     return im.tobytes()
 proc=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","slow","-crf","22","-pix_fmt","yuv420p",OUT+".v.mp4"],stdin=subprocess.PIPE)
-frame=0; clicks=[]
+frame=0; clicks=[]; segs=[]
 def emit(b,k=1):
     global frame
     for _ in range(k): proc.stdin.write(b); frame+=1
@@ -76,7 +76,8 @@ for pi,t in enumerate(PAGES):
     i=0
     while frame/FPS<times[-1]:
         while i<len(times) and times[i]<=frame/FPS: i+=1
-        emit(render(pos,i,True)); clicks.append(frame/FPS)
+        emit(render(pos,i,True))
+    segs.append((t0,times[-1]))
     hold=int(HOLD*FPS)
     for k in range(hold): emit(render(pos,total,(k//12)%2==0))
     fd=10
@@ -84,11 +85,15 @@ for pi,t in enumerate(PAGES):
 emit(BG.tobytes(),6)
 proc.stdin.close(); proc.wait()
 dur=frame/FPS; sr=44100; aud=np.zeros(int(dur*sr)+sr)
-for c in clicks:
-  for j in range(3):
-    n=int(sr*0.02); tt=np.arange(n)/sr
-    s=(np.random.randn(n)*np.exp(-tt*300)*0.5+np.sin(2*np.pi*random.uniform(1700,2500)*tt)*np.exp(-tt*600)*0.3)*random.uniform(0.05,0.10)
-    p=int((c+j*0.011)*sr); aud[p:p+n]+=s
+for (a0,a1) in segs:
+    c=a0+0.05
+    while c<a1-0.05:
+        n=int(sr*0.05); tt=np.arange(n)/sr
+        s_=(np.random.randn(n)*np.exp(-tt*180)*0.45+np.sin(2*np.pi*random.uniform(900,1300)*tt)*np.exp(-tt*350)*0.35)*random.uniform(0.07,0.11)
+        p=int(c*sr); aud[p:p+n]+=s_
+        c+=random.uniform(0.12,0.19)
+# soften: simple lowpass
+k=np.ones(6)/6; aud=np.convolve(aud,k,mode='same')
 aud=aud[:int(dur*sr)]
 with wave.open(OUT+".a.wav","wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(aud,-1,1)*32767).astype(np.int16).tobytes())
