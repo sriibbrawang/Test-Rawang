@@ -12,34 +12,36 @@ SEQ=[
 ("CLIP",V("132732"),101,114,0.85,True,None,[(101,108,"Sorry kalau saya pernah buat awak sedih."),(108,112,"It's all about my attitude."),(112,114,"That's all.")]),
 # Ila
 ("CLIP",V("133720"),2,6,1,False,"Aunty Ila",[(2,6,"Tak, tak, tak, tak!")]),
-("CLIP",V("133720"),6,18,1,False,None,[(6,11,"Tahniah untuk kerja baru you."),(11,14,"Harap you buat yang terbaik."),(14,18,"Jangan lupa cari kita orang kat sini.")]),
-("CLIP",V("133720"),23,39,0.85,True,None,[(23,29,"Saya pernah buat salah besar..."),(29,33,"Tapi you tegur saya."),(33,37,"Bersyukur you tak buang saya."),(37,39,"You bagi saya peluang.")]),
+("CLIP",V("133720"),23,39,0.88,True,None,[(23,29,"Saya pernah buat salah besar..."),(29,33,"Tapi you tegur saya."),(33,37,"Bersyukur you tak buang saya."),(37,39,"You bagi saya peluang.")]),
+("CLIP",V("133720"),39,64,1,False,None,[(39,48,"Kerja guru tadika ni impian saya juga."),(48,57,"You yang buat impian saya jadi kenyataan."),(57,59,"Alhamdulillah."),(59,64,"Terima kasih untuk segala-galanya.")]),
 ("CLIP",V("133720"),96,106,1,False,None,[(96,98,"Saya harap kita tak putus hubungan."),(98,100,"Betul? Betul boleh datang ni?"),(100,106,"Saya harap kita tak putus hubungan.")]),
 # Dilla
-("CLIP",V("134854"),49,57,1,False,"Aunty Dilla",[(49,51,"Adilah ada script?"),(51,53,"Tak ada."),(53,57,"Saya nak say thank you to you lah.")]),
-("CLIP",V("134854"),106,124,1,False,None,[(108,112,"Eh, dia nangis!"),(112,116,"Aduh, nak nangis..."),(118,122,"Kau tak boleh tengok Adila nangis kan?")]),
-("CLIP",V("134854"),351,357,0.9,True,None,[(351,357,"You're the kindest one lah actually.")]),
-("CLIP",V("134854"),369,381,0.9,True,None,[(369,373,"Today I serve the last."),(373,381,"Hope one day I can work with you again.")]),
+("CLIP",V("134854"),106,124,1,False,"Aunty Dilla",[(108,112,"Eh, dia nangis!"),(112,116,"Aduh, nak nangis..."),(118,122,"Kau tak boleh tengok Adila nangis kan?")]),
+("CLIP",V("134854"),262,274,1,False,None,[(264,271,"Saya dah kerja dengan ramai manager..."),(271,274,"Saya selalu dapat manager yang...")]),
+("CLIP",V("134854"),348,381,0.9,True,None,[(350,354,"Awak lain daripada manager lain."),(354,356,"Saya suka dengan awak."),(356,360,"You're the best. The kindest one."),(360,362,"Terima kasih."),(367,373,"Tadi saya sedih lah..."),(373,379,"I hope one day I can work with you again.")]),
 # Yati
 ("CLIP",V("140459"),0,8,0.8,True,"Aunty Yati",[]),
-("CLIP",V("140459"),212,220,1,False,None,[(212,216,"Habis tisu basah!"),(216,220,"Merepek!")]),
-("CLIP",V("140459"),164,180,1,False,None,[(166,170,"Banyaklah awak ajar dia."),(174,180,"Terima kasih.")]),
-("CLIP",V("140459"),352,364,0.85,True,None,[(352,355,"Thank you..."),(355,359,"dan minta maaf atas apa yang saya cakap."),(359,364,"Salah silap yang buat kita merajuk.")]),
+("CLIP",V("140459"),206,244,0.92,True,None,[(208,210,"Terima kasih..."),(210,214,"untuk Aunty Ain..."),(216,218,"Habis tisu basah!"),(218,220,"Merepek!"),(234,236,"Untuk Aunty Ain, terima kasih."),(236,240,"Anak saya dekat Bibi sini..."),(240,244,"Saya tak tahu nak cakap apa.")]),
+("CLIP",V("140459"),339,343,1,False,None,[(339,343,"Tengoklah, dia pun nangis.")]),
+("CLIP",V("140459"),352,372,0.85,True,None,[(355,357,"Terima kasih..."),(357,361,"dan minta maaf atas apa yang saya cakap."),(361,365,"Salah silap yang buat merajuk.")]),
 # Siti
-("CLIP",V("141314"),204,230,1,False,"Aunty Siti",[(204,206,"Tapi dah ada idea sekarang."),(206,208,"I nak resign, tapi dia tak kasi."),(213,217,"Sekarang dia pergi dulu!"),(217,221,"Patutnya dia tinggalkan aku sini?"),(225,230,"Dia suruh stay, tapi dia tak ada.")]),
-("CLIP",V("141314"),305,325,0.9,True,None,[(305,307,"Tapi I wish you good luck."),(311,315,"I nampak you daripada manager..."),(319,321,"...jadi principal!"),(323,325,"I have faith for you.")]),
-("CLIP",V("141314"),414,422,0.85,True,None,[(414,416,"Banyak sangat jasa sebenarnya."),(420,422,"Sebab 5 tahun lah.")]),
+("CLIP",V("141314"),213,222,1,False,"Aunty Siti",[(213,217,"Sekarang dia pergi dulu!"),(217,221,"Patutnya dia tinggalkan aku sini?")]),
+("CLIP",V("141314"),342,362,0.92,True,None,[(342,346,"Thank you very much untuk semua."),(348,352,"Dulu pasal transport..."),(352,358,"Aku banyak menyusahkan you juga."),(358,362,"Lima tahun tu lama lah.")]),
+("CLIP",V("141314"),373,401,1,False,None,[(373,379,"Kalau manager lain, pergilah sendiri."),(379,386,"Kena naik Grab..."),(386,390,"...tak boleh claim pula."),(390,401,"Awak lebih memahami kita orang.")]),
+("CLIP",V("141314"),408,437,0.9,True,None,[(410,416,"Banyak sangat jasa sebenarnya."),(419,421,"Banyak! Sebab lima tahun."),(428,432,"Tapi I wish you good luck."),(433,437,"Semoga you cepat...")]),
 # middle hug
 ("CLIP",V("145457"),12,22.5,0.75,True,None,[]),
 # Ira
-("CLIP",V("142734"),51,74,1,False,"Aunty Ira",[(51,54,"Apa nak jadi dengan muka ni?"),(54,57,"Dah boleh start oi!"),(59,61,"Merah muka dia oi!"),(69,72,"Dia tak ready lah sebenarnya."),(72,74,"Cerita apa yang dalam hati je.")]),
-("CLIP",V("142734"),108,116,1,False,None,[(108,111,"Terima kasih sebab banyak bersabar"),(111,116,"dengan perangai Ira dulu.")]),
-("CLIP",V("142734"),194,210,0.9,True,None,[(194,197,"Tak sangka you keluar dulu daripada I."),(197,205,"I want to quit, I want to quit..."),(205,207,"But it didn't happen."),(207,210,"Hantar resignation letter pun tak jadi.")]),
-("CLIP",V("142734"),257,266,1,False,None,[(257,260,"Semoga jumpa jodoh yang baik."),(260,262,"Amin."),(262,266,"Don't forget to visit!")]),
+("CLIP",V("142734"),54,62,1,False,"Aunty Ira",[(54,57,"Dah boleh start oi!"),(59,61,"Merah muka dia oi!")]),
+("CLIP",V("142734"),130,142,0.92,True,None,[(130,132,"Masa saya sakit hati..."),(132,138,"Push me jadi the better version of myself.")]),
+("CLIP",V("142734"),151,162,0.92,True,None,[(151,154,"Saya nangis, saya tak nak kerja dah."),(154,157,"Padahal masa tu baru masuk."),(157,162,"Awak pesan, benda ni boleh jadi kat sesiapa.")]),
+("CLIP",V("142734"),183,238,0.95,True,None,[(183,190,"Tak sangka you pergi dulu daripada I."),(194,198,"Keluar dari sini dulu daripada I."),(198,205,"Dari awal, I nak berhenti, nak berhenti..."),(205,210,"Hantar surat resign pun tak jadi."),(210,215,"So I banyak terhutang budi dengan awak."),(215,226,"Tumpang awak ke sana sini, pergi HQ..."),(226,230,"Good luck dekat tempat baru."),(230,238,"Gembira awak dapat kembangkan karier.")]),
+("CLIP",V("142734"),262,266,1,False,None,[(262,266,"Don't forget to visit!")]),
 # Maz
 ("CLIP",V("144321"),18,26,0.8,True,"Aunty Maz",[]),
-("CLIP",V("144321"),39,55,1,False,None,[(39,43,"Terima kasih kepada awak."),(45,49,"Awak banyak bimbing saya."),(51,55,"Saya rasa ikhlas awak ajar.")]),
-("CLIP",V("144321"),138,152,0.9,True,None,[(138,140,"Saya sangat bersyukur."),(144,150,"Jarang nak jumpa yang betul-betul.")]),
+("CLIP",V("144321"),55,78,0.95,True,None,[(55,62,"Sepanjang kerja dengan orang lain,"),(62,70,"tak pernah ada pengalaman yang baik."),(71,78,"Ini kali pertama.")]),
+("CLIP",V("144321"),88,107,1,False,None,[(88,95,"I'm still in contact with you lah,"),(95,100,"sebab I still need your advice."),(100,107,"Dengan you, I can just say everything.")]),
+("CLIP",V("144321"),196,222,0.95,True,None,[(196,202,"I really appreciate whatever you teach."),(202,209,"It helped me grow, jadi saya hari ini."),(209,217,"Banyak jasa you nak bentuk saya."),(218,222,"Hope I can continue the good things here.")]),
 ("CLIP",V("144321"),240,258,0.85,True,None,[(240,246,"Saya minta maaf banyak-banyak."),(253,257,"Semoga Allah saja yang balas."),(257,258,"Amin.")]),
 # Opah
 ("CLIP",V("143536"),24,40,1,False,"Opah",[(24,28,"Tempat baru, Aunty Ain..."),(32,34,"Opah dah nangis..."),(34,40,"Terima kasih ambil Opah kerja semula.")]),
@@ -48,7 +50,7 @@ SEQ=[
 ("CLIP",V("143536"),156,164,0.85,True,None,[(156,160,"Semoga Aunty Ain berjaya,"),(160,164,"di dunia dan akhirat. Opah doakan.")]),
 ("CLIP",V("143536"),172,179,0.8,True,None,[(173,175,"Opah makin sayu..."),(175,179,"makin pilu.")]),
 # Diah
-("CLIP",V("144821"),0,14.5,1,False,"Aunty Diah",[(0,2,"Saya cakap dengan Aunty Ain dulu ke?"),(2,8,"Aunty Ain last!"),(10,12,"Saya cakap dengan Ila dululah."),(12,14.5,"Saya cakap semua kan?")]),
+("CLIP",V("144821"),0,9.5,1,False,"Aunty Diah",[(0,2,"Saya cakap dengan Aunty Ain dulu ke?"),(2,8,"Aunty Ain last!")]),
 # Anis
 ("CARD","c_anis.mp4"),
 # Bloopers

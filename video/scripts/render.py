@@ -22,7 +22,7 @@ AOUT=["-c:a","aac","-b:a","160k","-ar","48000","-ac","2"]
 VOUT=["-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-r","30"]
 segs=[]; timeline=[]; t=0
 for i,item in enumerate(SEQ):
-    out=f"{P}/seg/{i:03d}.mp4"
+    import hashlib; out=f"{P}/seg/"+hashlib.md5(repr(item).encode()).hexdigest()[:12]+".mp4"
     if item[0]=="CARD":
         if not os.path.exists(out):
             run(["ffmpeg","-nostdin","-y","-i",f"{P}/{item[1]}","-vf","fps=30,format=yuv420p","-af","aresample=48000,volume=0.8"]+VOUT+AOUT+[out])
@@ -36,7 +36,7 @@ for i,item in enumerate(SEQ):
     else:
         _,src,a,b,sp,sad,name,subs=item
         d=(b-a)/sp
-        ass=f"{P}/seg/{i:03d}.ass"
+        ass=out[:-4]+".ass"
         with open(ass,"w") as f:
             f.write(HDR)
             for s,e,tx in subs:
