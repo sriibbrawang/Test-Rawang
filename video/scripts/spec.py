@@ -37,7 +37,6 @@ SEQ=[
 ("CLIP",V("142734"),151,162,0.92,True,None,[(151,154,"Saya nangis, saya tak nak kerja dah."),(154,157,"Padahal masa tu baru masuk."),(157,162,"Awak pesan, benda ni boleh jadi kat sesiapa.")]),
 ("CLIP",V("142734"),183,215,0.95,True,None,[(183,190,"Tak sangka you pergi dulu daripada I."),(194,198,"Keluar dari sini dulu daripada I."),(198,205,"Dari awal, I nak berhenti, nak berhenti..."),(205,210,"Hantar surat resign pun tak jadi."),(210,215,"So I banyak terhutang budi dengan awak.")]),
 ("CLIP",V("142734"),226,238,0.95,True,None,[(226,230,"Good luck dekat tempat baru."),(230,238,"Gembira awak dapat kembangkan karier.")]),
-("CLIP",V("142734"),262,266,1,False,None,[(262,266,"Don't forget to visit!")]),
 # Maz
 ("CLIP",V("144321"),18,26,0.8,True,"Aunty Maz",[]),
 ("CLIP",V("144321"),55,78,0.95,True,None,[(55,62,"Sepanjang kerja dengan orang lain,"),(62,70,"tak pernah ada pengalaman yang baik."),(71,78,"Ini kali pertama.")]),
