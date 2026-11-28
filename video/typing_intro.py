@@ -1,37 +1,36 @@
-import subprocess, random, wave, numpy as np, sys
+import subprocess, random, wave, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+exec(open(sys.argv[2]).read())
 W,H,FPS=1920,1080,30
-OUT=sys.argv[1]
-random.seed(7)
-PAGES=[
-"Perjalanan yang panjang kini hampir ke penghujung jalan.",
-"Kita bermula dengan bertatih, merangkak, berjalan dan akhirnya mampu berlari. Ada masanya kita tersungkur, jatuh, menangis teresak-esak. Ada ketika diherdik, dimaki dan ada juga saat dipuji. Sehinggalah tiba satu tahap, kita sudah mampu mengembangkan sayap dan terbang menuju ke destinasi yang seterusnya.",
-"Pahit getir perjalanan hidup, mendengar luahan dan suara hati awak semua, sedikit sebanyak menyentuh hati kecil ini. Mungkin dari luar nampak kuat, tetapi hakikatnya ada sisi yang begitu rapuh. Terutamanya apabila mendengar setiap luahan, tawa dan tangisan kita semalam.",
-"Pengalaman di sana merupakan antara pengalaman paling berharga dalam hidupku. Aku membina dan melakar perjalanan hidupku dengan jayanya, tidak lain dan tidak bukan kerana hadirnya setiap seorang daripada kamu di sisiku. Setiap daripada kamu membawa makna dan meninggalkan erti yang begitu mendalam dalam diriku.",
-"Luahan demi luahan yang dikongsikan membuatkan aku semakin bersemangat untuk melangkah ke fasa seterusnya.",
-"Walaupun mungkin selepas ini aku tidak lagi berada di sisi kamu semua, teruskan perjuangan. Berlapang dadalah, kerana sesungguhnya aku juga sedang belajar untuk berlapang dada dengan pilihan yang telah aku buat.",
-"Kita sama-sama akan terus melangkah, melebarkan sayap masing-masing. Mungkin ada masanya kita jatuh tersungkur di tengah perjalanan. Tak mengapa, bersedihlah. Tetapi jangan terlalu lama. Kumpulkan semula kekuatan dan teruskan perjalanan. Sesungguhnya Allah tidak membebani seseorang melainkan sesuai dengan kemampuannya.",
-"Aku sayang semua orang di sini. Kenangan bersama kalian akan sentiasa menjadi antara kenangan terindah dalam hidupku. Ingatlah, Allah sentiasa bersama kita, dalam keadaan suka mahupun duka.",
-"Terima kasih, Ya Allah, kerana menghadirkan insan-insan ini dalam perjalanan hidupku.",
-"Sayang sayang sesungguhnya,\n\nNurulain Othman\n@ Aunty Ain @ Ommi",
-]
-FONT=ImageFont.truetype("/usr/share/fonts/X11/Type1/c0419bt_.pfb" if False else "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",44)
-import glob
-cp=[f for f in glob.glob("/usr/share/fonts/**/*",recursive=True) if "Courier" in f or "c0419" in f]
-for f in cp:
-    try: FONT=ImageFont.truetype(f,50); break
-    except Exception: pass
-SIZE=FONT.size
-CW=FONT.getlength("M"); LH=int(SIZE*1.55)
-MAXC=int(1360//CW)
-INK=(240,228,206); BG=(20,16,14)
-# background: warm gradient + vignette + faint grain
-yy,xx=np.mgrid[0:H,0:W]
-d=np.sqrt(((xx-W/2)/(W/1.3))**2+((yy-H/2)/(H/1.1))**2)
-v=np.clip(1-d*0.9,0.25,1)[...,None]
-base=(np.array([44,34,28])*v+np.array(BG)*(1-v)).astype(np.float32)
-grains=[np.clip(base+np.random.normal(0,4,(H,W,1)),0,255).astype(np.uint8) for _ in range(6)]
-grains=[Image.fromarray(g) for g in grains]
+OUT=sys.argv[1]; random.seed(3); np.random.seed(3)
+FONT=ImageFont.truetype("/usr/share/fonts/X11/Type1/c0419bt_.pfb",50)
+SIZE=FONT.size; CW=FONT.getlength("M"); LH=int(SIZE*1.5); MAXC=int(1400//CW)
+# ---- crumpled paper ----
+ys,xs=np.mgrid[0:H,0:W].astype(np.float32)
+h=np.zeros((H,W),np.float32)
+for _ in range(28):
+    a=random.uniform(0,np.pi); n=(np.cos(a),np.sin(a)); c=random.uniform(-300,W+300)
+    d=xs*n[0]+ys*n[1]-c
+    h+=random.uniform(2,6)*np.abs(d)/400*np.exp(-np.abs(d)/random.uniform(150,500))*random.choice([-1,1])
+noise=Image.fromarray((np.random.rand(H//8,W//8)*255).astype(np.uint8)).resize((W,H),Image.BICUBIC).filter(ImageFilter.GaussianBlur(10))
+h+=np.array(noise,np.float32)/255*0.35
+def box(a,r,ax):
+    c=np.cumsum(np.pad(a,[(r+1,r) if k==ax else (0,0) for k in range(2)],mode='edge'),axis=ax)
+    return (np.take(c,range(2*r+1,c.shape[ax]),axis=ax)-np.take(c,range(0,c.shape[ax]-2*r-1),axis=ax))/(2*r+1)
+for _ in range(3): h=box(box(h,4,0),4,1)
+gy,gx=np.gradient(h)
+L=np.array([-0.6,-0.7,0.6]); L/=np.linalg.norm(L)
+nz=np.ones_like(h)*0.12
+norm=np.sqrt(gx**2+gy**2+nz**2)
+shade=(-gx*L[0]-gy*L[1]+nz*L[2])/norm
+shade=(shade-shade.mean())/shade.std()
+fib=np.random.normal(0,1,(H,W)).astype(np.float32)
+paper=np.array([236,226,205],np.float32)
+lum=1+0.045*shade[...,None]+0.012*fib[...,None]
+vy=((xs-W/2)/(W*0.75))**2+((ys-H/2)/(H*0.75))**2
+lum*= (1-0.35*np.clip(vy,0,1))[...,None]
+BG=Image.fromarray(np.clip(paper*lum,0,255).astype(np.uint8))
+INK=(48,36,30)
 def wrap(t):
     out=[]
     for para in t.split("\n"):
@@ -43,74 +42,50 @@ def wrap(t):
         out.append(line)
     return out
 def layout(t,center):
-    lines=wrap(t); bh=len(lines)*LH; y0=(H-bh)//2
-    pos=[]
-    for i,l in enumerate(lines):
-        x0=(W-FONT.getlength(l))/2 if center else (W-MAXC*CW)/2
-        pos.append((x0,y0+i*LH,l))
-    return pos
-proc=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-pix_fmt","yuv420p","-crf","18","/dev/stdin.mp4" if False else OUT+".v.mp4"],stdin=subprocess.PIPE)
-frame=0; clicks=[]
+    lines=wrap(t); y0=(H-len(lines)*LH)//2
+    return [((W-FONT.getlength(l))/2 if center else (W-MAXC*CW)/2, y0+i*LH, l) for i,l in enumerate(lines)]
 def render(pos,n,cursor,alpha=1.0):
-    im=grains[frame%6].copy()
-    lay=Image.new("RGBA",(W,H),(0,0,0,0)); dr=ImageDraw.Draw(lay)
-    left=n; cx=cy=None
+    im=BG.copy()
+    if alpha<=0: return im.tobytes()
+    lay=Image.new("L",(W,H),0); dr=ImageDraw.Draw(lay)
+    left=n; cur=None
     for x0,y,l in pos:
         s=l[:max(0,left)]
-        if s: dr.text((x0,y),s,font=FONT,fill=INK+(255,))
-        if left>=0 and left<=len(l): cx,cy=x0+FONT.getlength(s),y
+        if s: dr.text((x0,y),s,font=FONT,fill=255)
+        if cur is None and left<=len(l): cur=(x0+FONT.getlength(s),y)
         left-=len(l)+1
-        if left<0 and cx is None: cx,cy=x0+FONT.getlength(s),y
-    if cursor and cx is not None:
-        dr.rectangle([cx+3,cy+6,cx+6,cy+SIZE+6],fill=(230,190,140,230))
-    glow=lay.filter(ImageFilter.GaussianBlur(6))
-    im=im.convert("RGBA")
-    if alpha<1:
-        a=np.array(lay); a[...,3]=(a[...,3]*alpha).astype(np.uint8); lay=Image.fromarray(a)
-        g=np.array(glow); g[...,3]=(g[...,3]*alpha*0.5).astype(np.uint8); glow=Image.fromarray(g)
-    else:
-        g=np.array(glow); g[...,3]=(g[...,3]*0.5).astype(np.uint8); glow=Image.fromarray(g)
-    im.alpha_composite(glow); im.alpha_composite(lay)
-    return im.convert("RGB").tobytes()
+    if cursor and cur: dr.rectangle([cur[0]+3,cur[1]+6,cur[0]+6,cur[1]+SIZE+4],fill=200)
+    if alpha<1: lay=lay.point(lambda v:int(v*alpha))
+    im.paste(Image.new("RGB",(W,H),INK),(0,0),lay)
+    return im.tobytes()
+proc=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","slow","-crf","22","-pix_fmt","yuv420p",OUT+".v.mp4"],stdin=subprocess.PIPE)
+frame=0; clicks=[]
 def emit(b,k=1):
     global frame
     for _ in range(k): proc.stdin.write(b); frame+=1
-# opening black fade
-emit(grains[0].tobytes(),FPS)
+CPS=float(sys.argv[3]) if len(sys.argv)>3 else 100
+emit(BG.tobytes(),6)
 for pi,t in enumerate(PAGES):
-    center = pi==0 or pi>=8
-    pos=layout(t,center); total=sum(len(l) for _,_,l in pos)+len(pos)-1
-    flat="\n".join(l for _,_,l in pos)
-    # timing schedule per char
-    tcur=frame/FPS; times=[]
-    for i,ch in enumerate(flat):
-        dt=random.uniform(0.035,0.06)
-        if ch in ",": dt+=0.18
-        if ch in ".!?": dt+=0.38
-        tcur+=dt; times.append(tcur)
-        if ch not in " \n": clicks.append(tcur)
-    end=times[-1]; i=0
-    while frame/FPS<end:
-        t0=frame/FPS
-        while i<len(times) and times[i]<=t0: i+=1
-        emit(render(pos,i,True))
-    hold=2.2+total/90
-    for k in range(int(hold*FPS)):
-        emit(render(pos,total,(k//15)%2==0))
-    fade=int(0.8*FPS)
-    for k in range(fade):
-        emit(render(pos,total,False,1-(k+1)/fade))
-    emit(grains[0].tobytes(),int(0.4*FPS))
+    pos=layout(t, pi==0 or pi>=8)
+    total=sum(len(l) for *_,l in pos)+len(pos)-1
+    nfr=max(6,int(round(total/CPS*FPS)))
+    for k in range(nfr):
+        n=int(total*(k+1)/nfr); emit(render(pos,n,True))
+        clicks.append(frame/FPS)
+    hold=int((0.45+total/1200)*FPS)
+    for k in range(hold): emit(render(pos,total,(k//8)%2==0))
+    fd=7
+    for k in range(fd): emit(render(pos,total,False,1-(k+1)/fd))
+emit(BG.tobytes(),6)
 proc.stdin.close(); proc.wait()
-dur=frame/FPS
-# typing click audio
-sr=44100; aud=np.zeros(int(dur*sr)+sr)
+dur=frame/FPS; sr=44100; aud=np.zeros(int(dur*sr)+sr)
 for c in clicks:
-    n=int(sr*0.03); tt=np.arange(n)/sr
-    s=(np.random.randn(n)*np.exp(-tt*260)*0.5 + np.sin(2*np.pi*random.uniform(1700,2400)*tt)*np.exp(-tt*500)*0.3)*random.uniform(0.10,0.18)
-    p=int(c*sr); aud[p:p+n]+=s
+  for j in range(3):
+    n=int(sr*0.02); tt=np.arange(n)/sr
+    s=(np.random.randn(n)*np.exp(-tt*300)*0.5+np.sin(2*np.pi*random.uniform(1700,2500)*tt)*np.exp(-tt*600)*0.3)*random.uniform(0.05,0.10)
+    p=int((c+j*0.011)*sr); aud[p:p+n]+=s
 aud=aud[:int(dur*sr)]
 with wave.open(OUT+".a.wav","wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(aud,-1,1)*32767).astype(np.int16).tobytes())
-subprocess.run(["ffmpeg","-y","-loglevel","error","-i",OUT+".v.mp4","-i",OUT+".a.wav","-c:v","copy","-c:a","aac","-b:a","192k","-shortest",OUT])
-print("done",dur, FONT.path if hasattr(FONT,'path') else '', MAXC)
+subprocess.run(["ffmpeg","-y","-loglevel","error","-i",OUT+".v.mp4","-i",OUT+".a.wav","-c:v","copy","-c:a","aac","-b:a","160k","-movflags","+faststart","-shortest",OUT])
+print("dur",dur)
