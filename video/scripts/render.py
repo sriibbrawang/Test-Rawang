@@ -33,6 +33,26 @@ for i,item in enumerate(SEQ):
             run(["ffmpeg","-nostdin","-y","-loop","1","-i",f"{R}/{item[1]}","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-t",str(d),
                  "-vf",f"scale=1080:1440,zoompan=z='1+0.0008*on':d={int(d*30)}:s=1080x1440:fps=30,pad=1080:1920:0:240:color=0x14100e,fade=in:0:10,fade=out:st={d-0.4}:d=0.4,format=yuv420p"]+VOUT+AOUT+["-shortest",out])
         kind="card"
+    elif item[0]=="AUDIO":
+        _,au,a,b,img,name,subs=item; d=b-a
+        ass=out[:-4]+".ass"
+        with open(ass,"w") as f:
+            f.write(HDR)
+            for s_,e_,tx in subs:
+                s0=max(0,s_-a); e0=min(d-0.05,e_-a)
+                if e0>s0: f.write(f"Dialogue: 0,{ts(s0)},{ts(e0)},Default,,0,0,0,,{tx}\n")
+        nf=int(d*30)
+        vf=["scale=2160:2880","crop=1620:2880",f"zoompan=z='1+0.07*on/{nf}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30",
+            "eq=saturation=0.9:brightness=-0.02","colorbalance=rs=0.04:bs=-0.04","vignette=angle=PI/4.5"]
+        if name:
+            al="if(lt(t,0.4),t/0.4,if(lt(t,3.4),1,if(lt(t,4.0),(4.0-t)/0.6,0)))"
+            vf+=[f"drawbox=x=80:y=1497:w=320:h=3:color=white@0.85:t=fill:enable='lt(t,4)'",
+                 f"drawtext=fontfile={SERIF}:text='{name}':x=80:y=1405:fontsize=78:fontcolor=white:alpha='{al}':shadowcolor=black@0.6:shadowx=2:shadowy=2"]
+        vf+=[f"subtitles={ass}","fade=in:st=0:d=0.3",f"fade=out:st={d-0.3:.3f}:d=0.3","format=yuv420p"]
+        if not os.path.exists(out):
+            run(["nice","ffmpeg","-nostdin","-y","-loop","1","-framerate","30","-i",f"{S}/raw2/{img}","-ss",str(a),"-t",str(d),"-i",f"{S}/raw2/{au}",
+                 "-vf",",".join(vf),"-af",f"loudnorm=I=-17:TP=-2,aresample=48000,afade=in:st=0:d=0.2,afade=out:st={d-0.3:.3f}:d=0.3","-t",f"{d:.3f}","-map","0:v","-map","1:a"]+VOUT+AOUT+[out])
+        kind="clip"
     else:
         _,src,a,b,sp,sad,name,subs=item
         d=(b-a)/sp

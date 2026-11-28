@@ -59,7 +59,11 @@ SEQ=[
 ("CLIP","../raw2/diah.mp4",171,193,0.95,True,None,[(171,175,"Tak sangka boleh masuk Brainy Bunch."),(175,182,"Mungkin awak fikir, it's just a job."),(182,188,"Tapi benda tu yang mengubah saya."),(188,191,"Stay sini hampir 5 tahun."),(191,193,"Terima kasih banyak.")]),
 ("CLIP","../raw2/diah.mp4",193,208,1,False,None,[(193,196,"Jaga diri dan berjaya."),(196,201,"Nanti kalau kahwin, jemput!"),(201,204,"Kita tetap berhubung."),(204,206,"Bye bye Ommi. Saya sayang awak."),(206,208,"Bye bye.")]),
 # Anis
-("CARD","c_anis.mp4"),
+("AUDIO","anis.m4a",0.4,33.8,"anis.jpg","Aunty Anis",[(0.4,6,"Hai Aunty Ain, I just want to say thank you"),(6,11.4,"for being part of my working journey."),(11.4,15.4,"Yang not easy, yang asyik menangis nak balik,"),(15.4,19.4,"yang cepat give up."),(19.4,25.4,"Thank you sebab layan seketul Anis,"),(25.4,32.1,"yang kadang-kadang merajuk macam budak-budak."),(32.1,33.8,"Walaupun saya memang budak-budak.")]),
+("AUDIO","anis.m4a",39.5,72.8,"anis.jpg",None,[(39.5,49.3,"Thank you buat my first working experience feel great."),(57.4,62.2,"Tak semua orang dapat rasa macam ni."),(62.2,66.0,"Tapi saya dapat."),(66.0,69.6,"Saya sayang nak tinggalkan orang-orang kat situ."),(69.6,72.8,"But, life must go on.")]),
+("AUDIO","anis.m4a",111.7,141.8,"anis.jpg",None,[(111.7,115.1,"Bila dapat tahu awak jadi principal,"),(116.6,122.9,"tak ada lagi yang jadi ibu kepada saya kat situ."),(123.8,131.1,"Alhamdulillah, Opah ada. Opah replacement you,"),(132.9,135.1,"but not the same."),(136.8,141.8,"Thank you for everything. I love you.")]),
+("AUDIO","anis.m4a",162.8,169.4,"anis.jpg",None,[(162.8,165.8,"Semoga cepat kahwin."),(165.8,168.2,"Semoga bertemu jodoh yang baik."),(168.2,169.4,"Amin.")]),
+("AUDIO","anis.m4a",189,227.4,"anis.jpg",None,[(189,193.2,"Terima kasih buat semua orang senyum."),(193.2,199.1,"Terima kasih untuk orang yang rasa nak putus asa,"),(199.1,202.1,"cepat berputus asa macam saya."),(202.9,205.5,"Tapi saya tetap teruskan hidup,"),(206.3,213.8,"sebab awak banyak beri sokongan pada saya."),(215.5,220.4,"Sedih bila ingat masa saya betul-betul jatuh."),(220.4,223.2,"Awak ada dengan saya. Awak tolong saya."),(223.2,225.2,"Terima kasih, Aunty Ain."),(225.2,227.4,"Memang saya sayang awak.")]),
 # Bloopers
 ("CARD","c_blooper.mp4"),
 ("CLIP",V("142252"),20,28,1,False,None,[(22,24,"Posisi sikit, nanti kata gemuk!"),(25,27,"Oh, kau nak cakap aku gemuk?")]),
