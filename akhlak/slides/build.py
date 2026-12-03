@@ -178,22 +178,10 @@ def row_card(s, x, y, w, h, ic, jw, rm, fill=WHITE, line=GREEN, isz=0.8, jsz=24,
 
 # ---------- shared slides ----------
 def s_doa_awal(d):
-    s = d.slide('دعاء سبلوم بلاجر', 'Doa Sebelum Belajar',
-                notes='Semua murid berdiri / duduk tegak, angkat tangan dan baca doa bersama-sama sebelum memulakan kelas.')
-    # right card (read first in RTL)
-    box(s, 6.85, 1.6, 5.6, 4.0, LGREEN, GREEN)
-    text(s, None, 6.95, 1.68, 5.4, 1.85, lines=[AR('اَللّٰهُمَّ افْتَحْ عَلَيْنَا حِكْمَتَكَ وَانْشُرْ عَلَيْنَا مِنْ خَزَائِنِ رَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ', 27)], spacing=1.05)
-    text(s, None, 6.95, 3.55, 5.4, 2.0, anchor='top', lines=[
-        J('يا الله، بوکاکنله کڤد کامي حکمةمو، دان لمڤهکنله کڤد کامي خزانه رحمةمو، واهاي توهن يڠ مها ڤڠاسيه.', 18, INK),
-        R('Ya Allah, bukakanlah kepada kami hikmah-Mu dan limpahkanlah kepada kami khazanah rahmat-Mu, wahai Tuhan Yang Maha Pengasih.', 11)])
-    box(s, 0.9, 1.6, 5.6, 4.0, LYELLOW, YELLOW)
-    text(s, None, 1.0, 1.68, 5.4, 1.85, lines=[AR('رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي', 27)], spacing=1.05)
-    text(s, None, 1.0, 3.55, 5.4, 2.0, anchor='top', lines=[
-        J('واهاي توهنکو، لاڤڠکنله داداکو، مودهکنله اوروسنکو، دان لڤسکنله ککلوان درڤد ليدهکو، سوڤايا مريک فهم ڤرکاتاءنکو.', 18, INK),
-        R('Wahai Tuhanku, lapangkanlah dadaku, mudahkanlah urusanku, dan lepaskanlah kekeluan daripada lidahku, supaya mereka faham perkataanku.', 11)])
-    img(s, A + 'boy.png', 0.15, 5.05, h=2.3)
-    img(s, A + 'girl.png', 11.55, 5.05, h=2.3)
-    icon(s, 'doa', 6.17, 5.75, 1.0)
+    """Slide 1: SRIIBB 'Doa for Learning' poster, full slide (logo already on the poster)."""
+    s = d.prs.slides.add_slide(d.blank)
+    img(s, A + 'doa_learning.jpg', 0, 0, w=13.333, h=7.5)
+    s.notes_slide.notes_text_frame.text = 'Semua murid duduk tegak, angkat tangan dan baca doa bersama-sama sebelum memulakan kelas.'
     return s
 
 
