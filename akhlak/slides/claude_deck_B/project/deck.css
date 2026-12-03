@@ -79,3 +79,9 @@ section.cream { background: #FFF8E1; }
 .ctile.now2 .lab { background: rgba(194,59,62,0.95); }
 .now-tag2 { position: absolute; right: 14px; top: 14px; margin: 0; background: #F7D23E; color: #0E5459; font-weight: 700; font-size: 36px; line-height: 1.3; padding: 0 22px 8px; border-radius: 60px; direction: rtl; z-index: 2; box-shadow: 0 6px 14px rgba(0,0,0,0.2); }
 .nbadge { position: absolute; right: 16px; top: 16px; margin: 0; width: 84px; height: 84px; border-radius: 42px; background: #F7D23E; color: #0E5459; font-size: 48px; font-weight: 700; text-align: center; line-height: 80px; box-shadow: 0 6px 14px rgba(0,0,0,0.22); z-index: 2; }
+
+/* Checklist of lesson parts */
+.chk { display: flex; flex-direction: row-reverse; align-items: center; gap: 22px; background: #FFFFFF; border: 4px solid #D9E4E3; border-radius: 26px; padding: 8px 24px 12px; }
+.chk.now { background: #FFF3C4; border-color: #F7D23E; }
+.cbox { width: 64px; height: 64px; flex: 0 0 auto; border-radius: 14px; border: 5px solid #0E5459; background: #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.cbox.on { background: #0E5459; }
