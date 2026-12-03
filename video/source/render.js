@@ -4,7 +4,7 @@ const path = require('path');
 const [,, html, out, mode, fpsArg] = process.argv;
 (async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: Number(process.env.W||1080), height: Number(process.env.H||1920) }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.resolve(html));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(800);

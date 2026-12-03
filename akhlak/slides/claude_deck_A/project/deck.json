@@ -1,1 +1,69 @@
-{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-03T09:00:49Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"Akhlak T3 Pelajaran 1 – Set A","order":["a01-doa","a02-cover","a03-t1","a04-t2","a05-semak","a06-tajuk","a07-objektif","a08-induksi","a09-tahukah","a10-adab1","a11-adab2","a12-amalkan","a13-dalil","a14-hafazan","a15-misi","a16-kuiz","a17-rumusan"],"sections":{"s1":{"description":"Pembukaan: doa awal kelas, buku teks, imbas kembali Tahun 1 dan 2, senarai semak adab.","start":"a01-doa"},"s2":{"description":"Tajuk 1.0 dan objektif pembelajaran 1 hingga 3.","start":"a06-tajuk"},"s3":{"description":"Isi pelajaran: induksi, tahukah anda, enam adab, amalkan, dalil dan hafazan doa.","start":"a08-induksi"},"s4":{"description":"Pengukuhan: misi ziarah, kuiz PBD dan rumusan.","start":"a15-misi"}},"faces":{"noto-naskh-arabic":{"family":"Noto Naskh Arabic","href":"https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&display=swap"},"amiri":{"family":"Amiri","href":"https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap"},"poppins":{"family":"Poppins","href":"https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,700;1,400&display=swap"}},"designSystems":[]}
+{
+  "v": 5,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-12-03T09:00:49Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "amiri": {
+      "family": "Amiri",
+      "href": "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap"
+    },
+    "noto-naskh-arabic": {
+      "family": "Noto Naskh Arabic",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&display=swap"
+    },
+    "poppins": {
+      "family": "Poppins",
+      "href": "https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,700;1,400&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "a01-doa",
+    "a02-cover",
+    "a05-d1",
+    "a05-d2",
+    "a05-d3",
+    "a06-tajuk",
+    "a07-objektif",
+    "a08-induksi",
+    "a09-tahukah",
+    "a13-dalil",
+    "a10-adab1",
+    "a11-adab2",
+    "a12-amalkan",
+    "a14-hafazan",
+    "60724e05",
+    "a15-misi",
+    "a16-kuiz",
+    "a17-rumusan"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Pembukaan: doa awal kelas, buku teks Akhlak Tahun 3, kolaj adab Darjah 1, 2 dan 3.",
+      "start": "a01-doa"
+    },
+    "s2": {
+      "description": "Tajuk 1.0 dan objektif pembelajaran 1 hingga 3.",
+      "start": "a06-tajuk"
+    },
+    "s3": {
+      "description": "Isi pelajaran: induksi, tahukah anda, enam adab, amalkan, dalil dan hafazan doa.",
+      "start": "a08-induksi"
+    },
+    "s4": {
+      "description": "Pengukuhan: misi ziarah, kuiz PBD dan rumusan.",
+      "start": "a15-misi"
+    }
+  },
+  "title": "Akhlak T3 Pelajaran 1 – Set A"
+}
