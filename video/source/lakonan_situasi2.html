@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#BFE6F2}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+svg{position:absolute;left:0;top:0}
+.j{font-family:'Noto Naskh Arabic',serif;font-weight:700;direction:rtl}
+.bub{position:absolute;background:#FFFFFF;border:6px solid #0E5459;border-radius:46px;padding:6px 40px 18px;font-size:58px;color:#0E5459;white-space:nowrap;box-shadow:0 10px 0 rgba(14,84,89,.2);transform-origin:50% 100%}
+.bub:after{content:"";position:absolute;left:70px;bottom:-34px;border:18px solid transparent;border-top:22px solid #0E5459}
+.bub.r{transform-origin:85% 100%}
+.bub.r:after{left:auto;right:110px}
+#bM{right:340px}
+.bub.p{border-color:#7B5EA7;color:#5E4785}
+.bub.p:after{border-top-color:#7B5EA7}
+#clock{position:absolute;left:70px;top:250px;width:250px;text-align:center;transform-origin:50% 100%}
+#clock p{margin:6px 0 0;font-size:46px;color:#FBFAF5;background:#0E5459;border-radius:40px;padding:0 10px 10px}
+#phone{position:absolute;left:1240px;top:90px;width:560px;height:860px;background:#1D2B2C;border-radius:64px;padding:22px;box-sizing:border-box;box-shadow:0 24px 50px rgba(14,40,44,.45);transform-origin:50% 100%}
+#scr{width:100%;height:100%;background:#ECE5DA;border-radius:46px;overflow:hidden;display:flex;flex-direction:column}
+#hdr{background:#0E5459;color:#FBFAF5;font-size:48px;padding:24px 34px 30px;display:flex;align-items:center;gap:22px}
+#hdr i{display:block;width:70px;height:70px;border-radius:35px;background:#7B5EA7;border:4px solid #FBFAF5}
+#chat{flex:1;padding:26px;display:flex;flex-direction:column;gap:22px}
+.m{max-width:420px;font-size:36px;line-height:1.5;padding:10px 24px 16px;border-radius:26px;color:#1D2B2C;transform-origin:50% 50%}
+.m.me{align-self:flex-start;background:#C8F0C9;border-bottom-left-radius:6px}
+.m.him{align-self:flex-end;background:#FFFFFF;border-bottom-right-radius:6px}
+#typing{align-self:flex-end;background:#FFFFFF;border-radius:26px;padding:6px 26px 14px;font-size:30px;color:#6A7A78}
+#inp{margin:0 20px 22px;background:#FFFFFF;border-radius:40px;min-height:70px;font-size:32px;line-height:1.45;padding:10px 26px 14px;color:#1D2B2C;display:flex;align-items:center}
+#title{position:absolute;inset:0;background:#0E5459;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#title .a{font-size:150px;color:#F7D23E;line-height:1.3}
+#title .b{font-size:72px;color:#FBFAF5}
+#title .c{margin-top:24px;font-size:44px;color:#0E5459;background:#F7D23E;border-radius:60px;padding:4px 44px 14px}
+#dim{position:absolute;inset:0;background:rgba(14,40,44,.55)}
+#pause{position:absolute;left:880px;top:150px;width:160px;height:160px;border-radius:80px;background:#F7D23E;display:flex;align-items:center;justify-content:center;gap:22px;box-shadow:0 12px 0 #C9A21A}
+#pause i{display:block;width:30px;height:84px;background:#0E5459;border-radius:8px}
+#q{position:absolute;left:110px;width:1700px;top:360px;text-align:center}
+#q .t{display:inline-block;font-size:84px;line-height:1.45;color:#0E5459;background:#FFFFFF;border-radius:70px;padding:16px 70px 36px;box-shadow:0 16px 0 #F7D23E}
+#q .s{margin-top:44px;font-size:56px;color:#FBFAF5}
+</style></head>
+<body><div id="stage">
+<svg id="sc" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="clock" class="j"><svg width="230" height="230" viewBox="0 0 230 230" style="position:static"><circle cx="115" cy="115" r="104" fill="#FFFFFF" stroke="#0E5459" stroke-width="12"/>
+ <g stroke="#0E5459" stroke-width="6" stroke-linecap="round"><path d="M115 22 V40"/><path d="M115 190 V208"/><path d="M22 115 H40"/><path d="M190 115 H208"/></g>
+ <path d="M115 115 L156 140" stroke="#0E5459" stroke-width="12" stroke-linecap="round"/><path d="M115 115 L115 192" stroke="#C23B3E" stroke-width="8" stroke-linecap="round"/><circle cx="115" cy="115" r="10" fill="#F7D23E"/></svg>
+ <p>٤:٣٠ ڤتڠ</p></div>
+<div id="bC" class="bub j">ڤوکول ٤:٣٠ ڤتڠ. وقتو يڠ سسواي!</div>
+<div id="bA" class="bub j">مري کيت بريتاهو امين دهولو.</div>
+<div id="phone" class="j"><div id="scr">
+ <div id="hdr"><i></i><span>امين</span></div>
+ <div id="chat"><div id="m1" class="m me">السلام عليكم امين. کامي هندق داتڠ برزياره ڤتڠ اين، بوليه؟</div>
+  <div id="typing">امين سدڠ منايڤ...</div>
+  <div id="m2" class="m him">وعليكم السلام. بوليه، ماري داتڠ!</div></div>
+ <div id="inp"><span id="inptxt"></span></div></div></div>
+<div id="bY" class="bub j">ياي! امين کات بوليه!</div>
+<div id="salam" class="bub j">اَلسَّلَامُ عَلَيْكُمْ!</div>
+<div id="bM" class="bub r p j">وَعَلَيْكُمُ السَّلَام! جمڤوت ماسوق.</div>
+<div id="dim"></div>
+<div id="pause"><i></i><i></i></div>
+<div id="q" class="j"><div class="t">اڤاکه ادب يڠ مريک لاکوکن کتيک منزيارهي راکن؟</div><div class="s">سبوتکن سموا ادب يڠ اندا ليهت!</div></div>
+<div id="title" class="j"><div class="a">سيتواسي ٢</div><div class="b">تيݢ سهابت ممبريتاهو دهولو</div><div class="c">لاکونن ڤلاجرن کدوا</div></div>
+</div>
+<script src="lakonan_common.js"></script>
+<script>
+const TOTAL=34, FREEZE=26.0;
+const D=-380, W0=17.2, W1=20.0; // start left of the house, walk to the door
+const MSG='السلام عليكم امين. کامي هندق داتڠ برزياره ڤتڠ اين، بوليه؟';
+const TY0=8.8, TY1=11.4, SEND=11.7, TYP0=12.4, REPLY=14.6, CHEER=15.3, PHONE_OFF=16.9, SAL=20.6, DOOR=22.2;
+buildScene();
+function render(T){
+ const t=Math.min(T,FREEZE);
+ clouds(t);
+ K.forEach((kk,i)=>{
+  const d=i*.15;const w=cl(0,1,(t-W0-d)/(W1-W0));const x=kk.x-80+D*(1-ease(w));
+  const walk=w>0&&w<1;let af=0,ab=0,hr=0;
+  if(i===2&&win(t,3.8,7.6)){const u=ease(cl(0,1,(t-3.8)/.5))*ease(cl(0,1,(7.6-t)/.4));af=-120*u;hr=14*u} // C checks his watch
+  if(i===0&&win(t,7.8,PHONE_OFF+.3)){const u=ease(cl(0,1,(t-7.8)/.4))*ease(cl(0,1,(PHONE_OFF+.3-t)/.3));af=-78*u;hr=12*u} // A holds the phone
+  if(win(t,CHEER,CHEER+1.3)){const u=Math.sin(cl(0,1,(t-CHEER)/1.3)*Math.PI);const wig=Math.sin(t*14)*10;
+   if(i!==1)af=-160*u+wig;ab=150*u-wig;hr=-6*u;if(i===1)af=-50*u}
+  if(t>=SAL&&t<SAL+1.8)hr=-5;
+  pose(parts[i],{x,y:kk.y,walk,ph:t*9+i*1.3,af,ab,hr,swingArms:!(i===1)});
+ });
+ parts[0].phone.setAttribute('opacity',win(t,8.0,PHONE_OFF+.2)?1:0);
+ // door opens, Amin waves from the doorway
+ const o=ease(cl(0,1,(t-DOOR)/.8));
+ $('door').setAttribute('transform',`translate(1314 0) scale(${1-.82*o} 1) translate(-1314 0)`);
+ const wave=t>DOOR+.8?-150+Math.sin((t-DOOR)*8)*18:-20*o;
+ pose(amin,{x:1425,y:795,s:.85,face:-1,af:wave,hr:0});
+ // clock and speech
+ const cs=win(t,4.2,7.6)?pop(t,4.2):0;const ce=$('clock');ce.style.transform=`scale(${cs})`;ce.style.opacity=cs>0?1:0;
+ const cx=K[2].x+D-80;
+ bubble('bC',t,4.6,7.6,cx-90,282);
+ bubble('bA',t,7.9,10.2,K[0].x+D-340,292);
+ bubble('bY',t,CHEER,PHONE_OFF+.4,K[1].x+D-230,282);
+ bubble("salam",t,SAL,SAL+1.9,700,300);
+ bubble('bM',t,DOOR+1.0,FREEZE,null,300);
+ // phone screen
+ const ps=win(t,8.2,PHONE_OFF)?pop(t,8.2,.4)*cl(0,1,(PHONE_OFF-t)/.25):0;const pe=$('phone');pe.style.transform=`scale(${ps})`;pe.style.opacity=ps>0?1:0;
+ const n=Math.round(MSG.length*cl(0,1,(t-TY0)/(TY1-TY0)));
+ $('inptxt').textContent=t<SEND?MSG.slice(0,n)+(t>=TY0&&Math.floor(t*3)%2?'|':''):'';
+ const m1=$('m1');m1.style.display=t>=SEND?'block':'none';m1.style.transform=`scale(${t>=SEND?pop(t,SEND,.3):0})`;
+ const ty=$('typing');ty.style.display=win(t,TYP0,REPLY)?'block':'none';ty.style.opacity=.5+.5*Math.abs(Math.sin(t*4));
+ const m2=$('m2');m2.style.display=t>=REPLY?'block':'none';m2.style.transform=`scale(${t>=REPLY?pop(t,REPLY,.3):0})`;
+ titleCard(T);
+ freezeCard(T,FREEZE);
+}
+render(0);
+</script>
+</body></html>
