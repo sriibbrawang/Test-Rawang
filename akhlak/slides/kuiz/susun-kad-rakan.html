@@ -1,0 +1,145 @@
+<title>Susun Kad Ziarah Rakan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a classroom game for 9-year-olds
+   IDEA the slide's card-sorting game made real: two big trays, a row of cards to drag
+   PICTURE the two trays filling up with cards, confetti and applause on each right answer
+   COLOUR cream ground, teal tray, red tray, yellow accent, white cards
+   TYPE Noto Naskh Arabic bold throughout (Jawi)
+   LAYOUT trays side by side, cards beneath; on a phone trays stack small and cards wrap */
+:root{color-scheme:light;--bg:#FFF8E1;--teal:#0E5459;--red:#C23B3E;--yel:#F7D23E;--ink:#1D2B2C;--card:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic",Tahoma,serif;direction:rtl;overflow-x:clip;-webkit-user-select:none;user-select:none}
+.wrap{max-width:1240px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:18px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:clamp(30px,4.4vw,48px);line-height:1.3;color:#FBFAF5;background:var(--teal);border-radius:80px;padding:4px 34px 12px}
+.score{display:flex;align-items:center;gap:12px}
+.score p{margin:0;font-size:24px;font-weight:700;color:var(--teal);background:#FFFFFF;border:3px solid var(--teal);border-radius:40px;padding:2px 20px 8px;white-space:nowrap}
+button{font:700 22px "Noto Naskh Arabic",Tahoma,serif;background:var(--yel);color:var(--teal);border:0;border-radius:40px;padding:6px 26px 12px;box-shadow:0 6px 0 #C9A21A;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #C9A21A}
+.hint{margin:0;font-size:20px;color:var(--teal);text-align:center}
+.trays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tray{border-radius:30px;padding:14px 16px 18px;min-height:clamp(220px,38vh,420px);display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s}
+.tray h2{margin:0;text-align:center;font-size:clamp(34px,5vw,60px);line-height:1.3}
+.tray.f{background:var(--teal)}.tray.f h2{color:var(--yel)}
+.tray.a{background:var(--red)}.tray.a h2{color:#FBFAF5}
+.tray.hot{transform:scale(1.02);box-shadow:0 0 0 8px var(--yel)}
+.slots{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:10px;border:3px dashed rgba(255,255,255,.55);border-radius:20px;padding:12px}
+.deck{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;min-height:96px}
+.card{background:var(--card);color:var(--ink);border-radius:20px;padding:8px 20px 14px;font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.35;box-shadow:0 6px 0 #D8CFAE,0 8px 18px rgba(14,84,89,.18);cursor:grab;touch-action:none;text-align:center}
+.card.drag{position:fixed;z-index:20;cursor:grabbing;box-shadow:0 18px 30px rgba(0,0,0,.25);transform:rotate(-3deg) scale(1.06);pointer-events:none}
+.slots .card{cursor:default;box-shadow:0 4px 0 rgba(0,0,0,.15);font-size:clamp(20px,2.2vw,26px);animation:land .4s ease-out}
+.card.no{animation:shake .45s}
+@keyframes land{from{transform:scale(1.35)}to{transform:scale(1)}}
+@keyframes shake{20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.bravo{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.bravo p{margin:0;font-size:clamp(48px,9vw,110px);font-weight:700;color:var(--teal);background:var(--yel);border-radius:60px;padding:6px 50px 22px;box-shadow:0 12px 0 #C9A21A;animation:boom .7s cubic-bezier(.2,1.6,.4,1) both}
+.bravo.small p{font-size:clamp(34px,6vw,64px);animation:boom .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes boom{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.end{display:flex;flex-direction:column;align-items:center;gap:12px}
+.end[hidden]{display:none}
+.hands{font-size:0;display:flex;gap:18px}
+.hands svg{width:clamp(60px,9vw,100px);height:auto;animation:clap .35s ease-in-out infinite alternate}
+.hands svg:nth-child(2){animation-delay:.12s}.hands svg:nth-child(3){animation-delay:.24s}
+@keyframes clap{from{transform:rotate(-12deg) scale(.95)}to{transform:rotate(10deg) scale(1.08)}}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+@media(max-width:600px){.trays{gap:10px}.tray{padding:10px 8px 12px;border-radius:22px}.slots{padding:8px;gap:6px}.card{padding:6px 14px 10px}h1{padding:2px 22px 10px}}
+@media(prefers-reduced-motion:reduce){.hands svg,.bravo p,.slots .card,.card.no{animation:none}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <h1>ڤرماءينن: سوسون کد!</h1>
+    <div class="score"><p id="score">٠ / ٨</p><button id="again" type="button">مولا سمولا</button></div>
+  </div>
+  <p class="hint">سرت کد کدالم کوتق يڠ بتول: فضيلة اتاو عاقبة</p>
+  <div class="trays">
+    <div class="tray f" data-k="f"><h2>فضيلة</h2><div class="slots"></div></div>
+    <div class="tray a" data-k="a"><h2>عاقبة</h2><div class="slots"></div></div>
+  </div>
+  <div class="deck" id="deck"></div>
+  <div class="end" id="end" hidden>
+    <div class="hands" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M30 88 C14 70 12 46 22 30 L34 16 C38 11 45 15 42 21 L38 30 L56 10 C60 6 66 11 63 16 L50 34 L66 18 C70 14 76 19 72 24 L56 42 L68 32 C72 28 78 33 74 38 L52 66 C46 76 42 86 30 88 Z" fill="#E3B48F" stroke="#0E5459" stroke-width="4" stroke-linejoin="round"/><path d="M78 8 L84 2 M88 18 L96 14 M86 30 L95 32" stroke="#F7D23E" stroke-width="5" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 100 100"><path d="M30 88 C14 70 12 46 22 30 L34 16 C38 11 45 15 42 21 L38 30 L56 10 C60 6 66 11 63 16 L50 34 L66 18 C70 14 76 19 72 24 L56 42 L68 32 C72 28 78 33 74 38 L52 66 C46 76 42 86 30 88 Z" fill="#D9A77F" stroke="#0E5459" stroke-width="4" stroke-linejoin="round"/><path d="M78 8 L84 2 M88 18 L96 14 M86 30 L95 32" stroke="#F7D23E" stroke-width="5" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 100 100"><path d="M30 88 C14 70 12 46 22 30 L34 16 C38 11 45 15 42 21 L38 30 L56 10 C60 6 66 11 63 16 L50 34 L66 18 C70 14 76 19 72 24 L56 42 L68 32 C72 28 78 33 74 38 L52 66 C46 76 42 86 30 88 Z" fill="#E3B48F" stroke="#0E5459" stroke-width="4" stroke-linejoin="round"/><path d="M78 8 L84 2 M88 18 L96 14 M86 30 L95 32" stroke="#F7D23E" stroke-width="5" stroke-linecap="round"/></svg>
+    </div>
+    <button id="again2" type="button">مان لاݢي</button>
+  </div>
+</div>
+<div class="bravo" id="bravo" hidden><p id="bravoTxt"></p></div>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const CARDS=[
+  {t:'ايرت صلة الرحم',k:'f'},{t:'تيدق دريضاءي الله',k:'a'},{t:'توکر فيکيرن',k:'f'},
+  {t:'داڤت ڤهالا',k:'f'},{t:'تيدق دسوکاءي راکن',k:'a'},{t:'تاهو خبر بريتا',k:'f'},
+  {t:'کلوارݢ داڤت مالو',k:'a'},{t:'کاسيه سايڠ برتمبه',k:'f'}];
+const PRAISE=['باݢوس!','هيبت!','بتول!','ماشاءالله!','تهنيئه!'];
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const deck=document.getElementById('deck'),score=document.getElementById('score'),end=document.getElementById('end');
+const bravo=document.getElementById('bravo'),bravoTxt=document.getElementById('bravoTxt');
+const trays=[...document.querySelectorAll('.tray')];
+let done=0,ac=null;
+
+function audio(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){ac=null}return ac}
+function clap(t,vol){const a=ac;const len=Math.floor(a.sampleRate*.09);const b=a.createBuffer(1,len,a.sampleRate);const d=b.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=900+Math.random()*1400;f.Q.value=.8;
+  const g=a.createGain();g.gain.value=vol;s.connect(f);f.connect(g);g.connect(a.destination);s.start(t)}
+function applause(sec,dense){const a=audio();if(!a)return;const t0=a.currentTime;const n=Math.floor(sec*dense);
+  for(let i=0;i<n;i++){const t=t0+Math.random()*sec;const fade=1-(t-t0)/sec*.7;clap(t,(.25+Math.random()*.35)*fade)}}
+function tone(fr,t,d,type,v){const a=ac;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=fr;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function ding(){const a=audio();if(!a)return;const t=a.currentTime;[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.08,.35,'triangle',.18))}
+function fanfare(){const a=audio();if(!a)return;const t=a.currentTime;[[523,0],[659,.15],[784,.3],[1047,.45],[784,.65],[1047,.8]].forEach(([f,d])=>tone(f,t+d,.45,'square',.07))}
+function buzz(){const a=audio();if(!a)return;const t=a.currentTime;tone(196,t,.25,'sawtooth',.08);tone(165,t+.12,.3,'sawtooth',.08)}
+
+/* confetti */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+addEventListener('resize',size);size();
+const COLS=['#F7D23E','#0E5459','#C23B3E','#2E8B57','#FFFFFF','#5FA8A0'];
+function burst(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=4+Math.random()*9;
+  parts.push({x:x*devicePixelRatio,y:y*devicePixelRatio,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,r:Math.random()*6,vr:(Math.random()-.5)*.4,w:6+Math.random()*8,h:4+Math.random()*6,c:COLS[i%COLS.length],life:110+Math.random()*60})}
+  if(!raf)raf=requestAnimationFrame(step)}
+function rain(n){for(let i=0;i<n;i++)setTimeout(()=>burst(Math.random()*innerWidth,-10,6),i*30)}
+function step(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life-->0&&p.y<cv.height+40);
+  for(const p of parts){p.vy+=.25;p.vx*=.99;p.x+=p.vx*devicePixelRatio*.6;p.y+=p.vy*devicePixelRatio*.6;p.r+=p.vr;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2*devicePixelRatio,-p.h/2*devicePixelRatio,p.w*devicePixelRatio,p.h*devicePixelRatio);cx.restore()}
+  raf=parts.length?requestAnimationFrame(step):0}
+
+let bt=0;
+function shout(txt,big){bravoTxt.textContent=txt;bravo.classList.toggle('small',!big);bravo.hidden=false;
+  const p=bravoTxt;p.style.animation='none';void p.offsetWidth;p.style.animation='';clearTimeout(bt);bt=setTimeout(()=>bravo.hidden=true,big?2600:900)}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function setup(){done=0;score.textContent=AR(0)+' / '+AR(CARDS.length);end.hidden=true;deck.hidden=false;
+  trays.forEach(t=>t.querySelector('.slots').innerHTML='');deck.innerHTML='';
+  shuffle(CARDS.slice()).forEach(c=>{const el=document.createElement('div');el.className='card';el.textContent=c.t;el.dataset.k=c.k;deck.appendChild(el)})}
+
+let drag=null;
+deck.addEventListener('pointerdown',e=>{const el=e.target.closest('.card');if(!el||drag)return;e.preventDefault();audio();
+  const r=el.getBoundingClientRect();const ghost=el.cloneNode(true);ghost.classList.add('drag');ghost.style.width=r.width+'px';
+  ghost.style.left=r.left+'px';ghost.style.top=r.top+'px';document.body.appendChild(ghost);el.style.visibility='hidden';
+  drag={el,ghost,dx:e.clientX-r.left,dy:e.clientY-r.top,id:e.pointerId};});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+  drag.ghost.style.left=(e.clientX-drag.dx)+'px';drag.ghost.style.top=(e.clientY-drag.dy)+'px';
+  trays.forEach(t=>{const r=t.getBoundingClientRect();t.classList.toggle('hot',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)})});
+function drop(e){if(!drag||e.pointerId!==drag.id)return;const {el,ghost}=drag;drag=null;ghost.remove();
+  const tray=trays.find(t=>t.classList.contains('hot'));trays.forEach(t=>t.classList.remove('hot'));el.style.visibility='';
+  if(!tray)return;
+  if(tray.dataset.k===el.dataset.k){tray.querySelector('.slots').appendChild(el);done++;score.textContent=AR(done)+' / '+AR(CARDS.length);
+    ding();applause(1.6,26);burst(e.clientX,e.clientY,70);
+    if(done===CARDS.length){setTimeout(()=>{shout('تهنيئه! سموا بتول!',true);fanfare();applause(4.5,60);rain(40);deck.hidden=true;end.hidden=false},500)}
+    else shout(PRAISE[Math.floor(Math.random()*PRAISE.length)],false)}
+  else{buzz();el.classList.remove('no');void el.offsetWidth;el.classList.add('no');shout('چوبا لاݢي',false)}}
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+document.getElementById('again').onclick=setup;document.getElementById('again2').onclick=setup;
+setup();
+}
+</script>
