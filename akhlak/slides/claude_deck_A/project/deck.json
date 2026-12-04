@@ -44,7 +44,7 @@
     "a14-hafazan",
     "60724e05",
     "a15-misi",
-    "a16-kuiz",
+    "a16b-lembaran",
     "a17-rumusan"
   ],
   "sections": {
@@ -61,7 +61,7 @@
       "start": "a08-induksi"
     },
     "s4": {
-      "description": "Pengukuhan: misi ziarah, kuiz PBD dan rumusan.",
+      "description": "Pengukuhan: misi ziarah, lembaran kerja dan rumusan.",
       "start": "a15-misi"
     }
   },
