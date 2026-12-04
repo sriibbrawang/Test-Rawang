@@ -75,6 +75,12 @@ def creak(t):
     s = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-tt / .5) * (1 + .5 * rng.standard_normal(n))
     add(np.convolve(s, np.ones(12) / 12, 'same'), t, .06)
 
+def salam(t, gain):  # recorded voices of the pupils, all together
+    import os
+    with wave.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lakonan_salam_chorus.wav')) as w:
+        v = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
+    add(v, t, gain)
+
 def freeze():
     n = int(.35 * SR); tt = np.arange(n) / SR
     add(np.sin(2 * np.pi * (700 * tt - 900 * tt ** 2)) * np.exp(-tt / .15), FREEZE, .25)
@@ -88,8 +94,8 @@ def freeze():
 sting()
 if which == '1':
     music(3.0, 4.0, .8)
-    for s in [4.0, 7.3, 10.6]:
-        chime(s); crickets(s + 2.0)
+    for s, g in [(4.0, .3), (7.3, .6), (10.6, 1.2)]:  # louder each time
+        salam(s, g); crickets(s + 2.3, .9)
     music(10.6 + 2.0 + 1.2, 13.4, .0)
     for t in [13.8, 14.0, 14.2]: boing(t)
 else:
@@ -99,7 +105,7 @@ else:
     whoosh(11.7); pling(14.6)
     for s in [15.3, 15.6, 15.9]: add(tone(1046.5 + (s - 15.3) * 800, .4, d=.15), s, .12)
     steps(17.2, 20.2)
-    chime(20.6); creak(22.2); chime(23.2)
+    salam(20.6, .8); creak(22.2); chime(23.2)
 freeze()
 
 out /= max(1e-9, np.max(np.abs(out))) / .85

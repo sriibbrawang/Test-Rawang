@@ -45,7 +45,7 @@ function render(T){
  clouds(t);
  // which salam are we on
  let k=-1;SAL.forEach((s,i)=>{if(t>=s)k=i});
- const saying=k>=0&&t<SAL[k]+1.8;
+ const saying=k>=0&&t<SAL[k]+2.2;
  // kids at the door; lean a little towards the door while giving salam, look at each other after the third
  const turnA=t>=13.4, turnB=win(t,14.2,15.3);
  K.forEach((kk,i)=>{
@@ -58,11 +58,11 @@ function render(T){
  });
  pose(amin,{x:-400,y:795,s:.85});
  // salam bubble above the group, counter at top left
- bubble('salam',t,saying?SAL[k]:99,saying?SAL[k]+1.8:0,780,300);
+ bubble('salam',t,saying?SAL[k]:99,saying?SAL[k]+2.2:0,780,300);
  const c=$('count');c.textContent='سلام: '+(k>=0?AR[k]:'٠')+' / ٣';c.style.opacity=t>=SAL[0]?1:0;
  c.style.transform=`scale(${k>=0?(.85+.15*pop(t,SAL[k],.3)):0})`;
  // silence at the door after each salam
- let qs=0;SAL.forEach(s=>{if(win(t,s+2.0,s+3.1))qs=pop(t,s+2.0)});
+ let qs=0;SAL.forEach(s=>{if(win(t,s+2.3,s+3.2))qs=pop(t,s+2.3)});
  const qe=$('quiet');qe.style.left='1360px';qe.style.top='410px';qe.style.transform=`scale(${qs})`;qe.style.opacity=qs>0?1:0;
  // puzzled looks
  [['q1',13.8,1180,250],['q2',14.0,990,262],['q3',14.2,800,272]].forEach(([id,a,x,y])=>{const e=$(id);const s=t>=a?pop(t,a,.3):0;
