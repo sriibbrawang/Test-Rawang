@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#FFF3C4}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+svg{position:absolute;left:0;top:0}
+.j{font-family:'Noto Naskh Arabic',serif;font-weight:700;direction:rtl}
+.bub{position:absolute;background:#FFFFFF;border:6px solid #0E5459;border-radius:46px;padding:6px 40px 18px;font-size:54px;line-height:1.5;color:#0E5459;white-space:nowrap;box-shadow:0 10px 0 rgba(14,84,89,.2);transform-origin:50% 100%;text-align:center}
+.bub:after{content:"";position:absolute;left:70px;bottom:-34px;border:18px solid transparent;border-top:22px solid #0E5459}
+.bub.r:after{left:auto;right:90px}
+.bub.p{border-color:#7B5EA7;color:#5E4785}
+.bub.p:after{border-top-color:#7B5EA7}
+.bub.m{border-color:#3E8E9A;color:#2F6F78}
+.bub.m:after{border-top-color:#3E8E9A}
+#title{position:absolute;inset:0;background:#0E5459;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#title .a{font-size:150px;color:#F7D23E;line-height:1.3}
+#title .b{font-size:72px;color:#FBFAF5}
+#title .c{margin-top:24px;font-size:44px;color:#0E5459;background:#F7D23E;border-radius:60px;padding:4px 44px 14px}
+#dim{position:absolute;inset:0;background:rgba(14,40,44,.55)}
+#pause{position:absolute;left:880px;top:150px;width:160px;height:160px;border-radius:80px;background:#F7D23E;display:flex;align-items:center;justify-content:center;gap:22px;box-shadow:0 12px 0 #C9A21A}
+#pause i{display:block;width:30px;height:84px;background:#0E5459;border-radius:8px}
+#q{position:absolute;left:110px;width:1700px;top:370px;text-align:center}
+#q .t{display:inline-block;font-size:88px;line-height:1.45;color:#0E5459;background:#FFFFFF;border-radius:70px;padding:16px 70px 36px;box-shadow:0 16px 0 #F7D23E}
+#q .s{margin-top:44px;font-size:56px;color:#FBFAF5}
+</style></head>
+<body><div id="stage">
+<svg id="sc" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cal" class="j" style="position:absolute;left:1356px;top:200px;width:248px;text-align:center;font-family:Amiri,serif;font-size:56px;color:#F7D23E">بسم الله</div>
+<svg id="fx" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="b1" class="bub p j">تڠوق، اين چارا مڽلسايکن سوالن اين.</div>
+<div id="b2" class="bub r j">اوه، بݢيتو روڤاڽ! تريما کاسيه امين.</div>
+<div id="b3" class="bub p j">نينيق ساي سدڠ ساکيت د کامڤوڠ.</div>
+<div id="b4" class="bub r j">کيت دوعاکن نينيق امين چڤت سمبوه.</div>
+<div id="b5" class="bub m j">جمڤوت مينوم، انق٢.<br>ماق چيک سوک کاوان امين يڠ برادب.</div>
+<div id="b6" class="bub r j">تريما کاسيه ماق چيک!</div>
+<div id="b7" class="bub p j">تريما کاسيه کران داتڠ. داتڠله لاݢي!</div>
+<div id="dim"></div>
+<div id="pause"><i></i><i></i></div>
+<div id="q" class="j"><div class="t">اڤاکه کباءيقن يڠ مريک داڤت؟</div><div class="s">سبوتکن فضيلة برادب يڠ اندا ليهت!</div></div>
+<div id="title" class="j"><div class="a">لاکونن ٤</div><div class="b">کباءيقن برادب</div><div class="c">لاکونن ڤلاجرن کدوا</div></div>
+</div>
+<script src="lakonan_common.js"></script>
+<script src="lakonan_interior.js"></script>
+<script>
+const TOTAL=36, FREEZE=28.4;
+$('sc').innerHTML=interiorSVG(false);
+const KX=[880,1080,1280], KY=[858,866,874];
+$('people').innerHTML=kid('kMak',MAK)+kid('kM',AMIN)+K.slice().reverse().map(k=>kid(k.id,k)).join('');
+const P=K.map(k=>grab($(k.id))); const M=grab($('kM')); const MK=grab($('kMak'));
+// a book in Amin's hand, a tray of drinks in his mother's hand
+M.af.insertAdjacentHTML('beforeend','<g transform="translate(0 100) rotate(70)"><rect x="-70" y="-50" width="140" height="96" rx="8" fill="#FFFFFF" stroke="#0E5459" stroke-width="6"/><path d="M0 -50 V46" stroke="#0E5459" stroke-width="5"/><g stroke="#8aa" stroke-width="4"><path d="M-56 -28 H-14 M-56 -8 H-14 M-56 12 H-20 M14 -28 H56 M14 -8 H56 M14 12 H50"/></g></g>');
+MK.af.insertAdjacentHTML('beforeend','<g transform="translate(0 96) rotate(80)"><rect x="-90" y="-6" width="180" height="14" rx="7" fill="#B9844F"/><g fill="#FFFFFF" stroke="#C9B98E" stroke-width="3"><rect x="-76" y="-46" width="30" height="40" rx="6"/><rect x="-34" y="-46" width="30" height="40" rx="6"/><rect x="8" y="-46" width="30" height="40" rx="6"/><rect x="50" y="-46" width="30" height="40" rx="6"/></g><g fill="#E58F3A"><rect x="-72" y="-36" width="22" height="28" rx="4"/><rect x="-30" y="-36" width="22" height="28" rx="4"/><rect x="12" y="-36" width="22" height="28" rx="4"/><rect x="54" y="-36" width="22" height="28" rx="4"/></g></g>');
+const u=(t,a,b,d=.4)=>ease(cl(0,1,(t-a)/d))*ease(cl(0,1,(b-t)/d));
+function render(T){
+ const t=Math.min(T,FREEZE);
+ setClock(4,40+cl(0,1,(t-3)/25)*40);
+ // pupils
+ K.forEach((k,i)=>{
+  let af=0,ab=0,hr=0;
+  const dua=u(t,13.6,16.8);af=-38*dua;ab=-38*dua;hr=16*dua;
+  if(i===2){const c=u(t,7.2,10.2);af+=-120*c;hr+=-10*c} // C raises his hand, he understands
+  if(t>=25.2){const w=ease(cl(0,1,(t-25.2)/.4));af=-118*w+Math.sin(t*8+i)*16*w}
+  pose(P[i],{x:KX[i],y:KY[i],face:-1,af,ab,hr});
+ });
+ // Amin
+ let maf=-70*u(t,3.4,10.2,.5), mhr=0;
+ const sad=u(t,10.4,13.4);mhr=14*sad; mouth(M,sad>.5?'flat':'smile');
+ const md=u(t,13.6,16.8);if(md>0){maf=-38*md;mhr=10*md}
+ if(t>=25.2)maf=-140+Math.sin(t*8)*16;
+ pose(M,{x:600,y:858,face:1,af:maf,ab:md>0?maf:0,hr:mhr});
+ // mother walks in from the kitchen with drinks
+ const w=cl(0,1,(t-16.8)/1.8);const mx=-260+510*ease(w);
+ MK.g.setAttribute('opacity',t>=16.8?1:0);pose(MK,{x:mx,y:832,s:1.5,face:1,walk:w>0&&w<1,ph:t*8,af:-80,swingArms:false});
+ // speech
+ bubble('b1',t,3.6,7.0,330,300);
+ [['b2',7.2,10.2,560],['b4',13.6,16.6,960],['b6',22.2,24.8,760]].forEach(([id,a,b,r])=>{$(id).style.right=r+'px';bubble(id,t,a,b,null,300)});
+ bubble('b3',t,10.4,13.4,330,300);
+ bubble('b5',t,18.8,22.0,150,200);
+ bubble('b7',t,25.2,FREEZE,330,300);
+ // effects
+ let fx='';
+ const bl=t>=7.4&&t<10.2?pop(t,7.4,.4):0;if(bl>0)fx+=bulb(1440,440,bl);
+ if(t>=21.0){ // hearts rise from everyone
+  const xs=[mx+10,610,890,1090,1290];
+  xs.forEach((x,i)=>{for(let k=0;k<3;k++){const a=21.0+k*.7+i*.15;const p=(t-a)/2.4;if(p>0&&p<1)fx+=heart(x+Math.sin(p*6+i)*26,(i===0?340:500)-p*320,1.4+p*.6,1-p)}});
+ }
+ if(t>=25.2){ // golden stars for the reward from Allah
+  for(let k=0;k<14;k++){const x=180+k*125+(k%2)*40, y=90+(k%3)*70;const p=((t-25.2)*1.6+k*.37)%2;fx+=star(x,y,.7+.5*Math.sin(p*Math.PI),cl(0,1,(t-25.2-k*.08)/.3)*(.55+.45*Math.sin(p*Math.PI)))}
+ }
+ $('fx').innerHTML=fx;
+ titleCard(T);
+ freezeCard(T,FREEZE);
+}
+render(0);
+</script>
+</body></html>

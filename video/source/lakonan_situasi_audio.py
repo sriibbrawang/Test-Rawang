@@ -5,7 +5,7 @@ import numpy as np
 
 SR = 44100
 which = sys.argv[1]
-TOTAL, FREEZE = {'1': (24.0, 16.2), '2': (34.0, 26.0), '3': (38.0, 30.4)}[which]
+TOTAL, FREEZE = {'1': (24.0, 16.2), '2': (34.0, 26.0), '3': (38.0, 30.4), '4': (36.0, 28.4), '5': (40.0, 32.0)}[which]
 out = np.zeros(int(SR * TOTAL))
 rng = np.random.default_rng(11)
 
@@ -105,6 +105,24 @@ elif which == '3':
     pling(14.0)
     for k in range(int((24.0 - 22.0) / .12)): tick(22.0 + k * .12)
     chime(24.2); chime(27.6)
+elif which == '4':  # fadhilat: good things that come from good manners
+    music(3.0, FREEZE, .45)
+    pling(7.4)
+    for f, g in [(523.3, 1), (659.3, .7), (784, .5)]: add(tone(f, 3.2, .3, 1.4, (1, .2)), 13.6, .12 * g)
+    steps(16.8, 18.6)
+    for k, f in enumerate([784, 988, 1175, 1568, 1976]): add(tone(f, .8, .002, .3, (1, .2)), 21.0 + k * .12, .12)
+    for k in range(10): add(tone(1046.5 * 2 ** (k / 12 * 2), .6, .002, .2, (1,)), 25.2 + k * .07, .1)
+    chime(25.2)
+elif which == '5':  # akibat: Ali visits at night without asking
+    for k in range(6): crickets(3.0 + k * 1.2, .9)
+    steps(3.4, 7.8); creak(8.2); steps(9.0, 9.8)
+    music(10.8, 23.6, .3)
+    for f in [196.0, 185.0]: add(tone(f, .7, .002, .3), 12.2, .25)
+    boing(12.25)
+    for k in range(int((24.2 - 12.4) / (np.pi / 6.5))): add(tone(330, .25, .002, .08, (1, .3)), 12.4 + k * np.pi / 6.5, .12)
+    for k in range(int((22.4 - 20.0) / .1)): tick(20.0 + k * .1)
+    steps(23.6, 25.0)
+    for k, f in enumerate([392.0, 370.0, 349.2, 311.1]): add(tone(f, .6 if k < 3 else 1.2, .01, .3 if k < 3 else .6, (1, .5, .3)), 25.4 + k * .4, .16)
 else:
     music(3.0, FREEZE, .55)
     for k in range(int((7.6 - 4.2) / .5)): tick(4.2 + k * .5)

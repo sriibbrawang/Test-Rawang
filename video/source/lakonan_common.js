@@ -57,11 +57,13 @@ function kid(id, o) {
  <rect x="-50" y="-170" width="100" height="160" rx="36" fill="${o.shirt}"/>
  <rect x="-50" y="-30" width="100" height="40" rx="12" fill="${o.pants}"/>
  <g class="hd"><circle cx="6" cy="-226" r="62" fill="${o.skin}"/>
-  <path d="M-58 -236 Q-50 -296 10 -294 Q60 -292 68 -240 Q40 -262 6 -262 Q-30 -262 -58 -236Z" fill="#1D2B2C"/>
+  ${o.tudung ? `<path d="M-66 -228 Q-66 -306 8 -306 Q80 -306 80 -228 L84 -150 Q8 -120 -70 -150Z" fill="${o.tudung}"/><ellipse cx="16" cy="-222" rx="50" ry="56" fill="${o.skin}"/>` : `<path d="M-58 -236 Q-50 -296 10 -294 Q60 -292 68 -240 Q40 -262 6 -262 Q-30 -262 -58 -236Z" fill="#1D2B2C"/>`}
   ${o.cap ? `<path d="M-50 -250 L-46 -300 Q6 -318 60 -300 L64 -250 Q6 -262 -50 -250Z" fill="${o.cap}" stroke="#C9B98E" stroke-width="${o.cap === '#FFFFFF' ? 3 : 0}"/>` : ''}
-  <circle cx="34" cy="-226" r="7" fill="#1D2B2C"/><path d="M28 -196 Q42 -188 54 -200" stroke="#7A3434" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <circle cx="52" cy="-212" r="9" fill="#F2A0A0" opacity=".6"/><ellipse cx="-30" cy="-222" rx="12" ry="16" fill="${o.skinD}"/></g>
+  <circle cx="34" cy="-226" r="7" fill="#1D2B2C"/><path class="mo" d="M28 -196 Q42 -188 54 -200" stroke="#7A3434" stroke-width="6" fill="none" stroke-linecap="round"/>
+  ${o.mus ? `<path d="M26 -206 Q42 -214 58 -206" stroke="#1D2B2C" stroke-width="8" fill="none" stroke-linecap="round"/>` : ''}
+  <circle class="ck" cx="52" cy="-212" r="9" fill="#F2A0A0" opacity=".6"/>${o.tudung ? '' : `<ellipse cx="-30" cy="-222" rx="12" ry="16" fill="${o.skinD}"/>`}</g>
  <g class="lf"><rect x="-14" y="0" width="26" height="110" rx="12" fill="${o.pants}"/><ellipse cx="6" cy="112" rx="24" ry="12" fill="#1D2B2C"/></g>
+ ${o.dress ? `<path d="M-50 -40 L52 -40 L66 100 L-64 100Z" fill="${o.dress}"/>` : ''}
  <g class="af"><rect x="-12" y="0" width="24" height="96" rx="12" fill="${o.shirt}" stroke="${o.shirtD}" stroke-width="3"/><circle cx="0" cy="98" r="14" fill="${o.skin}"/>
   ${o.bag ? `<g class="bag" transform="translate(0 100)"><path d="M-6 0 L-30 24 M6 0 L26 24" stroke="#A9C9E8" stroke-width="5"/><path d="M-40 20 Q0 10 40 20 L34 90 Q0 104 -34 90Z" fill="#CFE6F7" opacity=".9" stroke="#8FB6D8" stroke-width="3"/>
    <g fill="#7DBB3B" stroke="#4E8A22" stroke-width="2"><circle cx="-16" cy="70" r="15"/><circle cx="12" cy="72" r="15"/><circle cx="-2" cy="50" r="15"/><circle cx="20" cy="46" r="13"/></g></g>` : ''}
@@ -76,7 +78,7 @@ const K = [
  { id: 'kC', shirt: '#F2A33A', shirtD: '#C9822A', pants: '#2E5A3E', skin: '#E8BE98', skinD: '#CDA07A', cap: '#0E5459', watch: true, x: 825, y: 829 }];
 const AMIN = { id: 'kM', shirt: '#7B5EA7', shirtD: '#5E4785', pants: '#1D2B2C', skin: '#D9A77F', skinD: '#BB8A63', cap: '#FFFFFF' };
 let parts = [], amin = null;
-const grab = g => ({ g, lf: g.querySelector('.lf'), lb: g.querySelector('.lb'), af: g.querySelector('.af'), ab: g.querySelector('.ab'), hd: g.querySelector('.hd'), phone: g.querySelector('.phone') });
+const grab = g => ({ mo: g.querySelector('.mo'), ck: g.querySelector('.ck'), g, lf: g.querySelector('.lf'), lb: g.querySelector('.lb'), af: g.querySelector('.af'), ab: g.querySelector('.ab'), hd: g.querySelector('.hd'), phone: g.querySelector('.phone') });
 
 function buildScene() {
  $('sc').innerHTML = SCENE;
@@ -118,4 +120,10 @@ function freezeCard(T, FREEZE) {
  $('q').querySelector('.t').style.transform = `scale(${T >= FREEZE + .7 ? pop(T, FREEZE + .7, .5) : 0})`;
  $('q').querySelector('.s').style.opacity = cl(0, 1, (T - (FREEZE + 2.2)) / .6);
  $('sc').style.filter = `saturate(${1 - f * .5})`;
+}
+
+// mouth: 'smile' | 'frown' | 'o' (surprised or yawning) | 'flat'
+function mouth(p, m) {
+ const D = { smile: 'M28 -196 Q42 -188 54 -200', frown: 'M28 -190 Q42 -202 54 -190', flat: 'M30 -194 L52 -194', o: 'M41 -204 a9 11 0 1 0 0.1 0' };
+ p.mo.setAttribute('d', D[m] || D.smile); p.mo.setAttribute('fill', m === 'o' ? '#7A3434' : 'none');
 }

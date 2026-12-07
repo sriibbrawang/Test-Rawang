@@ -1,0 +1,37 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-07T12:06:55Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Akhlak T3 Pelajaran 2 – Fadhilat dan Akibat Menziarahi Rakan",
+  "order": [
+    "q01-doa",
+    "q02-cover",
+    "q03-objektif",
+    "q04-imbas",
+    "q05-induksi",
+    "q06-soalan1",
+    "q07-fadhilat",
+    "q08-dalil",
+    "q09-lakonan-ali",
+    "q10-soalan2",
+    "q11-akibat",
+    "q12-banding",
+    "q13-permainan",
+    "q14-ws-a",
+    "q15-ws-b",
+    "q16-ws-c",
+    "q17-rumusan"
+  ],
+  "sections": {
+    "s1": { "description": "Pembukaan: doa, buku teks, objektif dan imbas kembali tujuh adab.", "start": "q01-doa" },
+    "s2": { "description": "Fadhilat: lakonan kebaikan beradab, lima fadhilat dan hadis.", "start": "q05-induksi" },
+    "s3": { "description": "Akibat: lakonan Ali datang waktu malam, tiga akibat dan perbandingan.", "start": "q09-lakonan-ali" },
+    "s4": { "description": "Pengukuhan: dua permainan, lembaran kerja dan rumusan.", "start": "q13-permainan" }
+  },
+  "faces": {
+    "amiri": { "family": "Amiri", "href": "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" },
+    "noto-naskh-arabic": { "family": "Noto Naskh Arabic", "href": "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&display=swap" }
+  },
+  "designSystems": []
+}

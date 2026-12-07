@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#0F2142}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+svg{position:absolute;left:0;top:0}
+.j{font-family:'Noto Naskh Arabic',serif;font-weight:700;direction:rtl}
+.bub{position:absolute;background:#FFFFFF;border:6px solid #0E5459;border-radius:46px;padding:6px 40px 18px;font-size:54px;line-height:1.5;color:#0E5459;white-space:nowrap;box-shadow:0 10px 0 rgba(14,84,89,.2);transform-origin:50% 100%;text-align:center}
+.bub:after{content:"";position:absolute;left:70px;bottom:-34px;border:18px solid transparent;border-top:22px solid #0E5459}
+.bub.r:after{left:auto;right:90px}
+.bub.p{border-color:#7B5EA7;color:#5E4785}.bub.p:after{border-top-color:#7B5EA7}
+.bub.m{border-color:#3E8E9A;color:#2F6F78}.bub.m:after{border-top-color:#3E8E9A}
+.bub.a{border-color:#D9483B;color:#B23A2F}.bub.a:after{border-top-color:#D9483B}
+.bub.y{border-color:#47647D;color:#47647D}.bub.y:after{border-top-color:#47647D}
+#clk{position:absolute;left:760px;top:60px;width:400px;background:#FFFFFF;border:8px solid #0E5459;border-radius:60px;display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:20px;padding:6px 20px 16px;box-sizing:border-box;font-size:64px;color:#0E5459;transform-origin:50% 0}
+#blk{position:absolute;inset:0;background:#0B1730;opacity:0}
+#title{position:absolute;inset:0;background:#0E5459;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#title .a{font-size:150px;color:#F7D23E;line-height:1.3}
+#title .b{font-size:72px;color:#FBFAF5}
+#title .c{margin-top:24px;font-size:44px;color:#0E5459;background:#F7D23E;border-radius:60px;padding:4px 44px 14px}
+#dim{position:absolute;inset:0;background:rgba(14,40,44,.55)}
+#pause{position:absolute;left:880px;top:150px;width:160px;height:160px;border-radius:80px;background:#F7D23E;display:flex;align-items:center;justify-content:center;gap:22px;box-shadow:0 12px 0 #C9A21A}
+#pause i{display:block;width:30px;height:84px;background:#0E5459;border-radius:8px}
+#q{position:absolute;left:110px;width:1700px;top:370px;text-align:center}
+#q .t{display:inline-block;font-size:88px;line-height:1.45;color:#0E5459;background:#FFFFFF;border-radius:70px;padding:16px 70px 36px;box-shadow:0 16px 0 #F7D23E}
+#q .s{margin-top:44px;font-size:56px;color:#FBFAF5}
+</style></head>
+<body><div id="stage">
+<svg id="sc" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="in" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" style="display:none"></svg>
+<div id="cal" class="j" style="display:none;position:absolute;left:1356px;top:200px;width:248px;text-align:center;font-family:Amiri,serif;font-size:56px;color:#F7D23E">بسم الله</div>
+<svg id="fx" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="clk" class="j"><svg width="80" height="80" viewBox="0 0 80 80" style="position:static"><circle cx="40" cy="40" r="34" fill="#FFF3C4" stroke="#0E5459" stroke-width="6"/><path d="M40 40 L40 18 M40 40 L22 50" stroke="#0E5459" stroke-width="6" stroke-linecap="round"/></svg><span>٩:٣٠ مالم</span></div>
+<div id="b1" class="bub a j">حيه! ساي نق ماءين دڠن امين!</div>
+<div id="b2" class="bub p j">علي؟! ترکجوت ساي!</div>
+<div id="b3" class="bub r a j">ياهوو! سرونوقڽ!</div>
+<div id="b4" class="bub m j">علي، هاري سوده لويت مالم...</div>
+<div id="b5" class="bub p j">امين سوده مڠنتوق...</div>
+<div id="b6" class="bub r y j">علي! کنڤ تيدق بريتاهو ايه؟<br>معاف ياء، کق.</div>
+<div id="b7" class="bub m j">لاءين کالي، بريتاهو دهولو<br>دان بري سلام ياء.</div>
+<div id="blk"></div>
+<div id="dim"></div>
+<div id="pause"><i></i><i></i></div>
+<div id="q" class="j"><div class="t">اڤاکه عاقبة علي تيدق برادب؟</div><div class="s">باݢايمان ڤراساءن امين، ايبو امين دان ايه علي؟</div></div>
+<div id="title" class="j"><div class="a">لاکونن ٥</div><div class="b">علي داتڠ ڤد وقتو مالم</div><div class="c">لاکونن ڤلاجرن کدوا</div></div>
+</div>
+<script src="lakonan_common.js"></script>
+<script src="lakonan_interior.js"></script>
+<script>
+const TOTAL=40, FREEZE=32.0, CUT=10.2;
+// outside at night
+buildScene();
+$('amin').innerHTML='';
+$('kids').innerHTML=kid('kL',ALI);
+const LA=grab($('kL'));
+const st=document.querySelectorAll('#sky stop');st[0].setAttribute('stop-color','#0F2142');st[1].setAttribute('stop-color','#3A5580');
+document.querySelector('#sc circle[cx="300"]').setAttribute('fill','#F4F1D0');
+$('cl1').setAttribute('opacity','.25');$('cl2').setAttribute('opacity','.25');
+document.querySelector('#house rect[x="1314"][y="534"]').setAttribute('fill','#F2D58A');
+let stars='';for(let k=0;k<26;k++)stars+=`<circle cx="${(k*271)%1900+10}" cy="${30+(k*97)%330}" r="${2+k%3}" fill="#F4F1D0"/>`;
+$('sc').insertAdjacentHTML('beforeend',`<rect width="1920" height="1080" fill="#0A1838" opacity=".42"/>${stars}<rect x="1648" y="508" width="134" height="134" fill="#FFE7A0" opacity=".9"/><path d="M1715 508 V642 M1648 575 H1782" stroke="#0E5459" stroke-width="6"/>`);
+// inside at night
+$('in').innerHTML=interiorSVG(true)+'<rect width="1920" height="1080" fill="#1A2550" opacity=".12"/>';
+$('people').innerHTML=kid('kMak',MAK)+kid('kM',AMIN)+kid('kL2',ALI)+kid('kY',AYAH);
+const MK=grab($('kMak')),M=grab($('kM')),L=grab($('kL2')),Y=grab($('kY'));
+const u=(t,a,b,d=.4)=>ease(cl(0,1,(t-a)/d))*ease(cl(0,1,(b-t)/d));
+function render(T){
+ const t=Math.min(T,FREEZE);
+ const inside=t>=CUT;
+ $('sc').style.display=inside?'none':'block';$('in').style.display=inside?'block':'none';$('cal').style.display=inside?'block':'none';
+ $('blk').style.opacity=cl(0,1,1-Math.abs(t-CUT)/.6);
+ let fx='';
+ if(!inside){
+  clouds(t);
+  const w=cl(0,1,(t-3.4)/4.4);const x=-160+1575*ease(w);
+  const push=u(t,8.0,9.6,.3);
+  pose(LA,{x,y:822,face:1,walk:w>0&&w<1||t>9.0,ph:t*12,af:-80*push});
+  const d=ease(cl(0,1,(t-8.2)/.6));$('door').setAttribute('transform',`translate(1314 0) scale(${1-.82*d} 1) translate(-1314 0)`);
+  $('kL').setAttribute('opacity',cl(0,1,1-(t-9.2)/.7));
+  const c=win(t,3.8,7.6)?pop(t,3.8,.4):0;$('clk').style.transform=`scale(${c})`;$('clk').style.opacity=c>0?1:0;
+  bubble('b1',t,5.0,7.8,x-90,300);
+ } else {
+  $('clk').style.opacity=0;
+  // clock: 9:30, then hurries to 11:00
+  const m=30+cl(0,1,(t-20.0)/2.4)*90;setClock(9,m);
+  const jump=t>=12.4&&t<24.2;
+  // Ali runs in, jumps about, then stops when his father comes
+  const r=cl(0,1,(t-10.6)/1.6);let lx=1820-640*ease(r), ly=858;
+  let laf=0,lab=0,lhr=0,lface=-1;
+  if(jump){const b=Math.abs(Math.sin((t-12.4)*6.5));ly-=b*70;laf=-95+Math.sin(t*9)*30;lab=95-Math.sin(t*9)*30;lx+=Math.sin((t-12.4)*1.3)*120}
+  if(t>=24.2){lface=1;lhr=cl(0,1,(t-25.4)/.4)*24}
+  mouth(L,t>=25.4?'frown':'smile');
+  pose(L,{x:lx,y:ly,face:lface,walk:r>0&&r<1,ph:t*14,af:laf,ab:lab,hr:lhr});
+  // Amin and his mother are startled, then unhappy
+  const jolt=t>=12.2&&t<13.2?Math.sin((t-12.2)*Math.PI)*-28:0;
+  const yawn=u(t,21.0,23.8);
+  mouth(M,win(t,12.2,14.8)||yawn>.3?'o':(t>=14.8?'flat':'smile'));
+  pose(M,{x:620,y:858+jolt,face:1,af:yawn>0?-150*yawn:0,hr:yawn*-10});
+  mouth(MK,win(t,12.2,13.6)?'o':(t>=15.0?'frown':'smile'));
+  pose(MK,{x:330,y:832+jolt,s:1.5,face:1,af:t>=17.4&&t<20?-60:0});
+  // Ali's father arrives, ashamed
+  const f=cl(0,1,(t-23.6)/1.4);
+  pose(Y,{x:2060-560*ease(f),y:832,s:1.5,face:-1,walk:f>0&&f<1,ph:t*8,hr:t>=25.2?10:0});
+  mouth(Y,t>=25.2?'flat':'smile');
+  Y.ck.setAttribute('opacity',t>=25.2?1:.6);Y.ck.setAttribute('fill',t>=25.2?'#E06666':'#F2A0A0');
+  // effects: shock marks, z's, sweat drops
+  if(win(t,12.2,13.0)){const s=pop(t,12.2,.3);fx+=`<g fill="#C23B3E" font-family="Arial" font-weight="700" font-size="${120*s}"><text x="700" y="470">!</text><text x="440" y="400">!</text></g>`}
+  if(yawn>0)for(let k=0;k<3;k++){const p=((t-21)*0.8+k*.33)%1;fx+=`<text x="${700+p*60+k*10}" y="${470-p*160}" font-family="Arial" font-weight="700" font-size="${40+k*12}" fill="#47647D" opacity="${yawn*(1-p)}">z</text>`}
+  if(t>=25.2)for(let k=0;k<3;k++){const p=((t-25.2)*.9+k*.33)%1;fx+=drop(1570+k*36,420+p*70,1-p)}
+ }
+ $('fx').innerHTML=fx;
+ bubble('b2',t,13.0,15.0,380,300);
+ $('b3').style.right='700px';bubble('b3',t,15.0,17.2,null,250);
+ bubble('b4',t,17.4,20.0,120,250);
+ bubble('b5',t,21.2,23.8,420,300);
+ $('b6').style.right='260px';bubble('b6',t,25.2,28.6,null,170);
+ bubble('b7',t,28.8,FREEZE,120,200);
+ titleCard(T);
+ freezeCard(T,FREEZE);
+ $('in').style.filter=$('sc').style.filter;
+}
+render(0);
+</script>
+</body></html>
