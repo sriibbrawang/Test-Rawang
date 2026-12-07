@@ -1,0 +1,38 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-07T09:03:26Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Akhlak T3 Pelajaran 2 – Adab Menziarahi Rakan",
+  "order": [
+    "p01-doa",
+    "p02-cover",
+    "p03-objektif",
+    "p04-induksi",
+    "p05-soalan",
+    "p06-dalil",
+    "p07-situasi1",
+    "p08-jawapan1",
+    "p09-situasi2",
+    "p10-jawapan2",
+    "p11-adab-luar",
+    "p12-situasi3",
+    "p13-jawapan3",
+    "p14-adab-dalam",
+    "p15-permainan",
+    "p16-latihan",
+    "p17-rumusan"
+  ],
+  "sections": {
+    "s1": { "description": "Pembukaan: doa sebelum belajar, buku teks dan objektif pembelajaran.", "start": "p01-doa" },
+    "s2": { "description": "Induksi: video lakonan tiga sahabat dan dalil Surah An-Nur ayat 27.", "start": "p04-induksi" },
+    "s3": { "description": "Situasi 1 dan 2 di luar rumah, diikuti adab sebelum masuk rumah rakan.", "start": "p07-situasi1" },
+    "s4": { "description": "Situasi 3 di dalam rumah, diikuti adab semasa berada di rumah rakan.", "start": "p12-situasi3" },
+    "s5": { "description": "Pengukuhan: dua permainan, lembaran kerja dan rumusan.", "start": "p15-permainan" }
+  },
+  "faces": {
+    "amiri": { "family": "Amiri", "href": "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" },
+    "noto-naskh-arabic": { "family": "Noto Naskh Arabic", "href": "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&display=swap" }
+  },
+  "designSystems": []
+}

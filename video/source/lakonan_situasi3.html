@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#FFF3C4}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+svg{position:absolute;left:0;top:0}
+.j{font-family:'Noto Naskh Arabic',serif;font-weight:700;direction:rtl}
+.bub{position:absolute;background:#FFFFFF;border:6px solid #0E5459;border-radius:46px;padding:6px 40px 18px;font-size:54px;color:#0E5459;white-space:nowrap;box-shadow:0 10px 0 rgba(14,84,89,.2);transform-origin:50% 100%}
+.bub:after{content:"";position:absolute;left:70px;bottom:-34px;border:18px solid transparent;border-top:22px solid #0E5459}
+.bub.r:after{left:auto;right:90px}
+.bub.p{border-color:#7B5EA7;color:#5E4785}
+.bub.p:after{border-top-color:#7B5EA7}
+#doa{position:absolute;left:260px;top:90px;width:1400px;background:#0E5459;border-radius:40px;padding:26px 40px 30px;box-sizing:border-box;text-align:center;box-shadow:0 14px 0 #F7D23E;transform-origin:50% 0}
+#doa .h{font-size:44px;color:#F7D23E;margin:0}
+#doa .ar{font-family:'Amiri',serif;font-size:66px;color:#FBFAF5;line-height:1.7;margin:6px 0 0;direction:rtl}
+#title{position:absolute;inset:0;background:#0E5459;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#title .a{font-size:150px;color:#F7D23E;line-height:1.3}
+#title .b{font-size:72px;color:#FBFAF5}
+#title .c{margin-top:24px;font-size:44px;color:#0E5459;background:#F7D23E;border-radius:60px;padding:4px 44px 14px}
+#dim{position:absolute;inset:0;background:rgba(14,40,44,.55)}
+#pause{position:absolute;left:880px;top:150px;width:160px;height:160px;border-radius:80px;background:#F7D23E;display:flex;align-items:center;justify-content:center;gap:22px;box-shadow:0 12px 0 #C9A21A}
+#pause i{display:block;width:30px;height:84px;background:#0E5459;border-radius:8px}
+#q{position:absolute;left:110px;width:1700px;top:370px;text-align:center}
+#q .t{display:inline-block;font-size:88px;line-height:1.45;color:#0E5459;background:#FFFFFF;border-radius:70px;padding:16px 70px 36px;box-shadow:0 16px 0 #F7D23E}
+#q .s{margin-top:44px;font-size:56px;color:#FBFAF5}
+</style></head>
+<body><div id="stage">
+<svg id="sc" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D6"/><stop offset="1" stop-color="#F6E3A6"/></linearGradient></defs>
+<rect width="1920" height="800" fill="url(#wl)"/>
+<rect y="770" width="1920" height="30" fill="#C9A577"/>
+<rect y="800" width="1920" height="280" fill="#D9B382"/>
+<g stroke="#C79F6E" stroke-width="4"><path d="M0 880 H1920 M0 970 H1920"/><path d="M300 800 V880 M800 880 V970 M1300 800 V880 M1600 880 V970 M500 970 V1080 M1100 970 V1080"/></g>
+<!-- window -->
+<rect x="120" y="170" width="330" height="300" rx="14" fill="#BFE6F2" stroke="#0E5459" stroke-width="10"/>
+<path d="M285 170 V470 M120 320 H450" stroke="#0E5459" stroke-width="8"/>
+<circle cx="190" cy="230" r="26" fill="#F7D23E"/><ellipse cx="380" cy="250" rx="46" ry="16" fill="#FFFFFF"/>
+<path d="M100 160 H470 V200 Q285 230 100 200Z" fill="#2E9B57"/>
+<!-- wall clock -->
+<circle cx="960" cy="200" r="96" fill="#FFFFFF" stroke="#0E5459" stroke-width="12"/>
+<g stroke="#0E5459" stroke-width="6" stroke-linecap="round"><path d="M960 116 V132"/><path d="M960 268 V284"/><path d="M876 200 H892"/><path d="M1028 200 H1044"/></g>
+<path id="hh" d="M960 200 L960 148" stroke="#0E5459" stroke-width="12" stroke-linecap="round"/>
+<path id="mh" d="M960 200 L960 124" stroke="#C23B3E" stroke-width="8" stroke-linecap="round"/>
+<circle cx="960" cy="200" r="10" fill="#F7D23E"/>
+<!-- calligraphy frame -->
+<rect x="1330" y="150" width="300" height="200" rx="10" fill="#0E5459" stroke="#B9844F" stroke-width="12"/>
+<rect x="1356" y="176" width="248" height="148" rx="6" fill="none" stroke="#F7D23E" stroke-width="4"/>
+<!-- open door on the right wall -->
+<rect x="1690" y="380" width="200" height="420" fill="#6E4329"/>
+<rect x="1704" y="394" width="172" height="406" fill="#BFE6F2"/>
+<rect x="1704" y="700" width="172" height="100" fill="#9FD3A2"/>
+<path d="M1704 394 L1650 410 L1650 820 L1704 800Z" fill="#B9844F" stroke="#6E4329" stroke-width="5"/>
+<!-- sofa -->
+<rect x="90" y="560" width="620" height="160" rx="40" fill="#C23B3E"/>
+<rect x="60" y="640" width="680" height="150" rx="40" fill="#D7504F"/>
+<rect x="60" y="600" width="80" height="190" rx="36" fill="#A52F33"/><rect x="660" y="600" width="80" height="190" rx="36" fill="#A52F33"/>
+<rect x="100" y="790" width="20" height="30" fill="#6E4329"/><rect x="680" y="790" width="20" height="30" fill="#6E4329"/>
+<!-- side table with plate -->
+<rect x="1380" y="690" width="200" height="22" rx="8" fill="#8B5A3C"/><rect x="1400" y="712" width="18" height="108" fill="#8B5A3C"/><rect x="1542" y="712" width="18" height="108" fill="#8B5A3C"/>
+<ellipse cx="1480" cy="684" rx="80" ry="14" fill="#FFFFFF" stroke="#C9B98E" stroke-width="3"/>
+<g id="plate" opacity="0" fill="#7DBB3B" stroke="#4E8A22" stroke-width="2"><circle cx="1450" cy="668" r="15"/><circle cx="1480" cy="664" r="15"/><circle cx="1510" cy="668" r="15"/><circle cx="1465" cy="648" r="14"/><circle cx="1495" cy="648" r="14"/></g>
+<g id="amin"></g>
+<g id="kids"></g>
+</svg>
+<div id="cal" class="j" style="position:absolute;left:1356px;top:200px;width:248px;text-align:center;font-family:Amiri,serif;font-size:56px;color:#F7D23E">بسم الله</div>
+<div id="doa" class="j"><p class="h">دعاء ماسوق روماه</p><p class="ar">بِسْمِ اللهِ وَلَجْنَا، وَبِسْمِ اللهِ خَرَجْنَا، وَعَلَى اللهِ رَبِّنَا تَوَكَّلْنَا</p></div>
+<div id="bM1" class="bub p j">سلامت داتڠ! ماري دودوق.</div>
+<div id="bB" class="bub r j">اين بواه تاڠن اونتوق امين.</div>
+<div id="bM2" class="bub p j">تريما کاسيه!</div>
+<div id="bC" class="bub r j">امين، مري کيت اولڠکاجي ڤلاجرن برسام!</div>
+<div id="bM3" class="bub p j">باءيق! ساي کوڠسي نوتا ساي.</div>
+<div id="bA" class="bub r j">سوده ڤوکول ٥:٣٠. جوم کيت ڤولڠ، جاڠن ترلالو لام.</div>
+<div id="bAll" class="bub r j">تريما کاسيه امين. السلام عليكم!</div>
+<div id="dim"></div>
+<div id="pause"><i></i><i></i></div>
+<div id="q" class="j"><div class="t">اڤاکه ادب يڠ مريک لاکوکن د دالم روماه امين؟</div><div class="s">سبوتکن تيݢ ادب يڠ اندا ليهت!</div></div>
+<div id="title" class="j"><div class="a">سيتواسي ٣</div><div class="b">د دالم روماه امين</div><div class="c">لاکونن ڤلاجرن کدوا</div></div>
+</div>
+<script src="lakonan_common.js"></script>
+<script>
+const TOTAL=38, FREEZE=30.4;
+const KX=[880,1080,1280], KY=[858,866,874];
+const AM={...AMIN,bag:true};
+$('kids').innerHTML=K.slice().reverse().map(k=>kid(k.id,k)).join('');
+$('amin').innerHTML=kid('kM',AM);
+const P=K.map(k=>grab($(k.id))); const M=grab($('kM'));
+const bagB=$('kB').querySelector('.bag'), bagM=$('kM').querySelector('.bag');
+function clock(t){ // 4:40 until 22, then quickly to 5:30
+ const m=40+cl(0,1,(t-22)/2)*50; const hAng=(4+m/60)*30, mAng=m*6;
+ $('hh').setAttribute('transform',`rotate(${hAng} 960 200)`);$('mh').setAttribute('transform',`rotate(${mAng} 960 200)`);
+}
+function render(T){
+ const t=Math.min(T,FREEZE);
+ clock(t);
+ K.forEach((k,i)=>{
+  const w=cl(0,1,(t-3.4-i*.25)/3.0);const x=KX[i]+700*(1-ease(w));const walk=w>0&&w<1;
+  let af=0,ab=0,hr=0;
+  if(win(t,7.0,11.4)){const u=ease(cl(0,1,(t-7.0)/.5))*ease(cl(0,1,(11.4-t)/.4));af=-38*u;ab=-38*u;hr=16*u} // hands together for doa
+  if(i===1&&win(t,11.8,13.4)){const u=Math.sin(cl(0,1,(t-11.8)/1.6)*Math.PI);af=-70*u} // B hands over the fruit
+  if(i===0&&win(t,24.0,27.4)){const u=ease(cl(0,1,(t-24)/.4))*ease(cl(0,1,(27.4-t)/.3));af=-150*u;hr=-14*u} // A points at the clock
+  if(t>=27.6){const u=ease(cl(0,1,(t-27.6)/.4));af=-118*u+Math.sin(t*8+i)*16*u} // wave goodbye
+  pose(P[i],{x,y:KY[i],walk,ph:t*9+i*1.3,face:-1,af,ab,hr,swingArms:!(i===1)});
+ });
+ let maf=0;
+ if(t<6.5){maf=-140+Math.sin(t*8)*16} // welcome wave
+ if(win(t,7.0,11.4)){const u=ease(cl(0,1,(t-7.0)/.5))*ease(cl(0,1,(11.4-t)/.4));maf=-38*u}
+ if(t>=27.6)maf=-140+Math.sin(t*8)*16;
+ pose(M,{x:560,y:858,s:1.25,face:1,af:maf,ab:win(t,7.0,11.4)?maf:0,hr:win(t,7.0,11.4)?10:0});
+ const handed=t>=12.6;bagB.setAttribute('opacity',handed?0:1);bagM.setAttribute('opacity',win(t,12.6,14.6)?1:0);
+ $('plate').setAttribute('opacity',t>=14.6?1:0);
+ // speech
+ bubble('bM1',t,3.8,6.6,420,300);
+ const d=$('doa');const ds=win(t,7.2,11.4)?pop(t,7.2,.4):0;d.style.transform=`scale(${ds})`;d.style.opacity=ds>0?1:0;
+ [['bB',11.6,13.9],['bC',15.8,18.7],['bA',24.2,27.4],['bAll',27.6,FREEZE]].forEach(([id,a,b])=>{const e=$(id);e.style.right='560px';bubble(id,t,a,b,null,300)});
+ $('bB').style.right='620px';$('bAll').style.right='520px';$('bA').style.right='420px';
+ bubble('bM2',t,14.0,15.6,420,300);
+ bubble('bM3',t,18.8,22.0,420,300);
+ titleCard(T);
+ freezeCard(T,FREEZE);
+}
+render(0);
+</script>
+</body></html>

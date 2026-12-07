@@ -5,7 +5,7 @@ import numpy as np
 
 SR = 44100
 which = sys.argv[1]
-TOTAL, FREEZE = (24.0, 16.2) if which == '1' else (34.0, 26.0)
+TOTAL, FREEZE = {'1': (24.0, 16.2), '2': (34.0, 26.0), '3': (38.0, 30.4)}[which]
 out = np.zeros(int(SR * TOTAL))
 rng = np.random.default_rng(11)
 
@@ -98,6 +98,13 @@ if which == '1':
         salam(s, g); crickets(s + 2.3, .9)
     music(10.6 + 2.0 + 1.2, 13.4, .0)
     for t in [13.8, 14.0, 14.2]: boing(t)
+elif which == '3':
+    music(3.0, FREEZE, .45)
+    steps(3.4, 6.9)
+    for f, g in [(523.3, 1), (659.3, .7), (784, .5)]: add(tone(f, 3.5, .3, 1.5, (1, .2)), 7.2, .12 * g)
+    pling(14.0)
+    for k in range(int((24.0 - 22.0) / .12)): tick(22.0 + k * .12)
+    chime(24.2); chime(27.6)
 else:
     music(3.0, FREEZE, .55)
     for k in range(int((7.6 - 4.2) / .5)): tick(4.2 + k * .5)
