@@ -10,9 +10,9 @@ pngdir, outp = sys.argv[1], sys.argv[2]
 embed = '--embed-video' in sys.argv
 S = '/tmp/claude-0/-home-user-Test-Rawang/a2869492-f02d-50b5-bdf1-8f886fd5f8b1/scratchpad'
 VID = {
-    'r05-induksi': ('1P4xYzMRDDyPVDsRcHAmII0a7dBxOr7l-', S + '/p4/up/induksi_tiktok.mp4'),
-    'r15-kuiz-patung': ('1gPXehMDxV4wlLU0bDelyC_JWuDcbXVgZ', S + '/p4/up/kuiz_anak_patung.mp4'),
-    'r16-kuiz-pasu': ('1zI7dkjT0fX3GUYASuX4I6lqdLnYJyrCf', S + '/p4/up/kuiz_pasu_bunga.mp4'),
+    'r05-induksi': ('1vBLDJ6AQA6ssgWNruAEzZUFMafGkpjg-', S + '/p4/up/induksi_tiktok.mp4'),
+    'r15-kuiz-patung': ('1NALJ5mof9-OaumTWH7ozvg3kSQTIceSG', S + '/p4/up/kuiz_anak_patung.mp4'),
+    'r16-kuiz-pasu': ('1ja2CRETt-LWiFUqx1u7APMIlXkxsEvNL', S + '/p4/up/kuiz_pasu_bunga.mp4'),
 }
 meta = json.load(open(os.path.join(pngdir, 'meta.json')))
 work = os.path.join(pngdir, 'jpg')
