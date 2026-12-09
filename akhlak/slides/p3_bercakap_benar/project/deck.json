@@ -1,0 +1,71 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T09:52:03Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Akhlak T3 Pelajaran 3 – Bercakap Benar",
+  "cover": "r02-cover",
+  "order": [
+    "r01-doa",
+    "r02-cover",
+    "r03-tajuk",
+    "r04-objektif",
+    "r05-induksi",
+    "r06-soalan",
+    "r07-pengertian",
+    "r08-hafal",
+    "r09-dalil",
+    "r10-latihan-a",
+    "r11-latihan-b",
+    "r12-latihan-c",
+    "r13-latihan-d",
+    "r14-rumusan",
+    "r15-kuiz-patung",
+    "r16-kuiz-pasu"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Pembukaan: doa, buku teks, tajuk dan objektif.",
+      "start": "r01-doa"
+    },
+    "s2": {
+      "description": "Induksi: video siapa yang bersalah dan soalan.",
+      "start": "r05-induksi"
+    },
+    "s3": {
+      "description": "Pengertian bercakap benar dan aktiviti hafal.",
+      "start": "r07-pengertian"
+    },
+    "s4": {
+      "description": "Dalil bercakap benar.",
+      "start": "r09-dalil"
+    },
+    "s5": {
+      "description": "Latihan: isi tempat kosong pengertian, dalil Arab, terjemahan dan padanan.",
+      "start": "r10-latihan-a"
+    },
+    "s6": {
+      "description": "Rumusan pelajaran dan dua kuiz video tambahan: siapa yang bersalah?",
+      "start": "r14-rumusan"
+    }
+  },
+  "faces": {
+    "amiri": {
+      "family": "Amiri",
+      "href": "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap"
+    },
+    "noto-naskh-arabic": {
+      "family": "Noto Naskh Arabic",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&display=swap"
+    }
+  },
+  "designSystems": []
+}

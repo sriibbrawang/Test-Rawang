@@ -1,0 +1,143 @@
+<title>Masa Hafal Bercakap Benar</title>
+<meta name="claude:search" content="A classroom tool in Jawi for memorising a definition: a large countdown timer, the definition card that fades words out step by step, and a random student picker that draws a number or a name. Teal and yellow board styled like a school chalk-and-card display.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday classroom, cheerful but calm
+   IDEA a teacher's memorising board: a card to read, a big timer, a lucky-draw box
+   PICTURE the definition card with words that fade as the class memorises, beside a ring timer
+   COLOUR cream ground, deep teal fields, yellow accent, red for "stop"
+   TYPE Noto Naskh Arabic bold for Jawi, system sans for numbers
+   LAYOUT laptop: card left (wide), timer + picker right; phone: card, timer, picker stacked */
+:root{color-scheme:light;--bg:#FBFAF5;--ink:#1D2B2C;--teal:#0E5459;--teal2:#16727A;--y:#F7D23E;--yl:#FFF3C4;--red:#C23B3E;--line:#D9E4E2}
+:root[data-theme=dark]{--bg:#0B2A2D;--ink:#F2F0E6;--line:#24525A;--yl:#28474A}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B2A2D;--ink:#F2F0E6;--line:#24525A;--yl:#28474A}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Noto Naskh Arabic',Tahoma,serif;overflow-x:clip}
+.wrap{max-width:1300px;margin:0 auto;padding-block:20px 28px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{direction:rtl;text-align:center;margin:0 0 16px;font-size:clamp(28px,4vw,44px);line-height:1.5}
+h1 span{background:var(--teal);color:#FBFAF5;border-radius:80px;padding:0 36px 8px;display:inline-block}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;direction:rtl;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:#FFFFFF;border:4px solid var(--teal);border-radius:28px;padding:18px 22px;direction:rtl}
+:root[data-theme=dark] .panel{background:#0F3A3E}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .panel{background:#0F3A3E}}
+.ptitle{margin:0 0 10px;font-weight:700;font-size:24px;color:var(--teal2);text-align:center}
+.card{background:var(--yl);border:5px solid var(--y);border-radius:26px;padding:22px 26px;font-weight:700;font-size:clamp(24px,3.1vw,40px);line-height:1.9;text-align:center}
+.w{display:inline-block;padding:0 6px;border-radius:10px;transition:color .4s,background .4s}
+.w.gone{color:transparent;background:repeating-linear-gradient(90deg,var(--teal) 0 100%);background-size:100% 4px;background-repeat:no-repeat;background-position:0 88%}
+.lvl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+button{font:700 20px/1.4 'Noto Naskh Arabic',Tahoma,serif;border:0;border-radius:40px;padding:6px 22px 10px;cursor:pointer;background:var(--teal);color:#FBFAF5;min-height:48px}
+button.y{background:var(--y);color:var(--teal)}
+button.r{background:var(--red)}
+button.on{outline:4px solid var(--y);outline-offset:2px}
+button:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+.side{display:grid;gap:20px;align-content:start}
+.ring{position:relative;width:min(170px,50vw);aspect-ratio:1;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 clamp(32px,5vw,42px)/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--teal2)}
+.ring.end .t{color:var(--red)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.draw{height:110px;border-radius:22px;background:var(--teal);color:var(--y);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(40px,7vw,72px);line-height:1.2;text-align:center;padding:8px}
+.draw.spin{animation:sh .12s linear infinite}
+@keyframes sh{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.draw.spin{animation:none}}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:18px}
+input,textarea{width:100%;font:16px/1.5 system-ui,sans-serif;border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--bg);color:var(--ink);direction:ltr}
+textarea{min-height:84px}
+.small{font-size:15px;opacity:.8;margin:6px 0 0;text-align:center}
+.done{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px;direction:ltr}
+.done span{background:var(--line);border-radius:20px;padding:0 10px;font:14px/1.8 system-ui,sans-serif}
+</style>
+
+<div class="wrap">
+  <h1><span>ماري حفظ: ڤڠرتين برچاکڤ بنر</span></h1>
+  <div class="grid">
+    <section class="panel">
+      <p class="ptitle">باچ برسام، کمودين حفظ</p>
+      <div class="card" id="card"></div>
+      <div class="lvl" id="lvl">
+        <button data-l="0" class="on">باچ ڤنوه</button>
+        <button data-l="1">تاهڤ ١</button>
+        <button data-l="2">تاهڤ ٢</button>
+        <button data-l="3">تاهڤ ٣</button>
+        <button data-l="4">توتوڤ سمووا</button>
+      </div>
+      <p class="small">ستياڤ تاهڤ، لبيه باڽق ڤرکاتاٴن هيلڠ. موريد مڽبوت ڤرکاتاٴن يڠ هيلڠ.</p>
+    </section>
+
+    <div class="side">
+      <section class="panel">
+        <p class="ptitle">ماس حفظ</p>
+        <div class="ring" id="ring">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="var(--y)" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg>
+          <div class="t" id="tt">3:00</div>
+        </div>
+        <div class="row">
+          <button class="y" data-m="1">١ مينيت</button>
+          <button class="y" data-m="2">٢ مينيت</button>
+          <button class="y" data-m="3">٣ مينيت</button>
+        </div>
+        <div class="row">
+          <button id="go">مولا</button>
+          <button id="stop" class="r">برهنتي</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <p class="ptitle">سياڤ برديري دان برچاکڤ؟</p>
+        <div class="draw" id="draw">؟</div>
+        <div class="row"><button id="pick" class="y">ڤيليه موريد</button><button id="reset">مولا سمولا</button></div>
+        <label for="n">بيلڠن موريد</label>
+        <input id="n" type="number" min="2" max="60" value="30" inputmode="numeric">
+        <label for="names">نام موريد (ڤيليهن، ساتو نام ساتو باريس)</label>
+        <textarea id="names" placeholder="Ahmad&#10;Aisyah&#10;Hakim"></textarea>
+        <div class="done" id="done"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const DEF = ['برچاکڤ بنر','اياله','برکات-کات','اتاو','ممبريتاهو','کڤد','سسأورڠ','تنتڠ','سسواتو','ڤرکارا','دڠن','بتول','دان','تيدق','مڠاندوڠي','عنصور','ڤمبوهوڠن.'];
+// words hidden at each level (indexes), growing
+const L = [[], [4,11,16], [2,4,8,9,11,14,16], [1,2,4,6,8,9,11,13,14,15,16], DEF.map((_,i)=>i)];
+const card = document.getElementById('card');
+card.innerHTML = DEF.map((w,i)=>'<span class="w" data-i="'+i+'">'+w+'</span>').join(' ');
+const lvlBtns = [...document.querySelectorAll('#lvl button')];
+function setLevel(l){
+  const hide = new Set(L[l]);
+  card.querySelectorAll('.w').forEach(s=>s.classList.toggle('gone',hide.has(+s.dataset.i)));
+  lvlBtns.forEach(b=>b.classList.toggle('on',+b.dataset.l===l));
+}
+lvlBtns.forEach(b=>b.addEventListener('click',()=>setLevel(+b.dataset.l)));
+card.addEventListener('click',e=>{const s=e.target.closest('.w');if(s)s.classList.toggle('gone')});
+
+// timer
+const C=276.46, arc=document.getElementById('arc'), tt=document.getElementById('tt'), ring=document.getElementById('ring');
+let total=180,left=180,tm=null;
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function paint(){tt.textContent=fmt(left);arc.style.strokeDashoffset=String(C*(1-left/total));ring.classList.toggle('end',left===0)}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,0.3,0.6].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(0.25,a.currentTime+t);g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+t+0.25);o.start(a.currentTime+t);o.stop(a.currentTime+t+0.26)})}catch(e){}}
+function stop(){clearInterval(tm);tm=null}
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{stop();total=left=+b.dataset.m*60;paint()}));
+document.getElementById('go').addEventListener('click',()=>{if(tm)return;if(left===0)left=total;tm=setInterval(()=>{left=Math.max(0,left-1);paint();if(left===0){stop();beep()}},1000)});
+document.getElementById('stop').addEventListener('click',stop);
+paint();
+
+// picker
+const draw=document.getElementById('draw'), done=document.getElementById('done'), nIn=document.getElementById('n'), names=document.getElementById('names');
+let used=[];
+function pool(){const ns=names.value.split('\n').map(s=>s.trim()).filter(Boolean);if(ns.length)return ns;const n=Math.max(2,Math.min(60,parseInt(nIn.value,10)||30));return Array.from({length:n},(_,i)=>String(i+1))}
+function showDone(){done.innerHTML='';used.forEach(u=>{const s=document.createElement('span');s.textContent=u;done.appendChild(s)})}
+document.getElementById('pick').addEventListener('click',()=>{
+  const p=pool();let left=p.filter(x=>!used.includes(x));if(!left.length){used=[];left=p.slice()}
+  const win=left[Math.floor(Math.random()*left.length)];let k=0;draw.classList.add('spin');
+  const iv=setInterval(()=>{draw.textContent=p[Math.floor(Math.random()*p.length)];if(++k>16){clearInterval(iv);draw.classList.remove('spin');draw.textContent=win;used.push(win);showDone()}},70);
+});
+document.getElementById('reset').addEventListener('click',()=>{used=[];draw.textContent='؟';showDone()});
+}
+</script>
