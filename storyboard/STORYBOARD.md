@@ -118,11 +118,19 @@ Prinsip yang sama untuk semua video: hook dalam 3 saat pertama, potong setiap 2�
 - **Jadual post:** 1 video setiap 2–3 hari. Turutan dicadangkan: V1 → V2 → V3 → V4 (awareness → engagement → komuniti → closing).
 - **Hashtag contoh:** #Rawang #TasikPuteri #TadikaRawang #SekolahRendahIslam #CikguTadika #IbuBapaRawang #FYP
 
-## Maklumat yang perlu disahkan sebelum edit
+## Status edit (versi 1 siap)
 
-1. Nama penuh sekolah (dalam audio kedengaran "BB Rawang" / "Sekolah Rendah Islam … Rawang") dan logo.
-2. Alamat lokasi baru (dalam audio: dekat "Mezon" / sebelah hospital).
-3. Tahun ambilan Sekolah Rendah (2027?) dan sama ada pendaftaran sudah dibuka.
-4. Nombor WhatsApp / QR pendaftaran.
-5. 2–3 kelebihan utama sekolah untuk Video 4.
-6. Siapa akan buat voiceover Video 4.
+Maklumat sekolah yang digunakan dalam end card:
+- **Sekolah Rendah Integrasi Islam Brainy Bunch (SRIIBB)**, tagline "Kejayaan Dunia Akhirat"
+- No. 6 & 7, Jalan Maisons 2, Pusat Perdagangan Maisons, 48000 Rawang, Selangor
+- Kurikulum KPM + DLP, waktu sekolah 7.30 pagi – 5.30 petang
+- Tiada nombor WhatsApp. CTA ditukar kepada "Pendaftaran dibuka / jom datang melawat".
+
+Perubahan daripada storyboard asal:
+- Wanita bertudung putih di kedai elektrik ialah **cikgu kita**, bukan orang awam. Jadi shot dia digunakan tanpa dikaburkan.
+- Video 4 tiada voiceover. Mesej dibawa oleh audio asal cikgu ("Tadika kita dah pindah ke sini… nak buka sekolah rendah juga") dan kad info.
+- Video 1 tiada muzik. Tambah lagu trending dalam app TikTok dan kecilkan "original sound".
+- Nama klinik yang menolak flyer (Video 2) sudah dikaburkan. Nombor plat kereta dielakkan melalui crop.
+- Tahun ambilan tidak dipaparkan. Dalam audio cikgu sebut "buka tahun depan", tetapi maklumat yang diberi ialah "Tahun 2026", jadi perlu disahkan dulu.
+
+Skrip render: `storyboard/tools/render.py` + `storyboard/tools/edl.py` (ffmpeg + Pillow).
