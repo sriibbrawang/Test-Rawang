@@ -1,0 +1,71 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-10T06:57:50Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Akhlak T3 P3 – Bercakap Benar (Fadhilat & Akibat)",
+  "cover": "b02-cover",
+  "order": [
+    "b01-doa",
+    "b02-cover",
+    "b03-tajuk",
+    "b04-objektif",
+    "b05-induksi",
+    "b06-faham",
+    "b07-kumpulan",
+    "b08-cara",
+    "b09-topik",
+    "b10-benda",
+    "b11-pekerjaan",
+    "b12-makanan",
+    "b13-bincang",
+    "b14-fadhilat",
+    "b15-akibat",
+    "b16-aktiviti",
+    "b17-tahukah",
+    "b18-amalkan",
+    "b19-pepatah",
+    "b20-rumusan"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Pembukaan: doa, buku teks, tajuk dan objektif.",
+      "start": "b01-doa"
+    },
+    "s2": {
+      "description": "Induksi: video permainan imposter dan semak kefahaman murid.",
+      "start": "b05-induksi"
+    },
+    "s3": {
+      "description": "Permainan imposter berkumpulan: bentuk kumpulan, cara bermain dan tiga pusingan topik.",
+      "start": "b07-kumpulan"
+    },
+    "s4": {
+      "description": "Bincang: kaitkan permainan dengan fadhilat bercakap benar dan akibat bercakap bohong.",
+      "start": "b13-bincang"
+    },
+    "s5": {
+      "description": "Penutup: Tahukah Anda, Amalkan, pepatah, pantun dan rumusan.",
+      "start": "b17-tahukah"
+    }
+  },
+  "faces": {
+    "amiri": {
+      "family": "Amiri",
+      "href": "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap"
+    },
+    "noto-naskh-arabic": {
+      "family": "Noto Naskh Arabic",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&display=swap"
+    }
+  },
+  "designSystems": []
+}
