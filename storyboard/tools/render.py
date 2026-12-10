@@ -92,11 +92,11 @@ def endcard(path, extra=None):
     for l in wrap(d, "SEKOLAH RENDAH INTEGRASI ISLAM BRAINY BUNCH", f, 920):
         lw = d.textlength(l, font=f); d.text(((W - lw) / 2, y), l, font=f, fill=WHITE); y += 64
     y += 22
-    f = font(F_XB, 52); t = "PENDAFTARAN DIBUKA"; lw = d.textlength(t, font=f)
+    f = font(F_XB, 52); t = "PENDAFTARAN 2027 DIBUKA"; lw = d.textlength(t, font=f)
     d.rounded_rectangle([(W - lw) / 2 - 36, y, (W + lw) / 2 + 36, y + 92], 46, fill=YELLOW)
     d.text(((W - lw) / 2, y + 10), t, font=f, fill=GREEN); y += 130
     f = font(F_SB, 40)
-    for t in ["Kurikulum KPM  •  DLP", "Waktu sekolah: 7.30 pagi – 5.30 petang"]:
+    for t in ["Kurikulum KPM  •  DLP", "Waktu sekolah: 7.30 pagi – 5.00 petang"]:
         lw = d.textlength(t, font=f); d.text(((W - lw) / 2, y), t, font=f, fill=WHITE); y += 58
     y += 14
     f = font(F_SB, 36)

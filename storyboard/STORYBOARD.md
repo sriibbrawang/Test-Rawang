@@ -123,7 +123,7 @@ Prinsip yang sama untuk semua video: hook dalam 3 saat pertama, potong setiap 2�
 Maklumat sekolah yang digunakan dalam end card:
 - **Sekolah Rendah Integrasi Islam Brainy Bunch (SRIIBB)**, tagline "Kejayaan Dunia Akhirat"
 - No. 6 & 7, Jalan Maisons 2, Pusat Perdagangan Maisons, 48000 Rawang, Selangor
-- Kurikulum KPM + DLP, waktu sekolah 7.30 pagi – 5.30 petang
+- Kurikulum KPM + DLP, waktu sekolah 7.30 pagi – 5.00 petang, ambilan 2027
 - Tiada nombor WhatsApp. CTA ditukar kepada "Pendaftaran dibuka / jom datang melawat".
 
 Perubahan daripada storyboard asal:
@@ -131,6 +131,5 @@ Perubahan daripada storyboard asal:
 - Video 4 tiada voiceover. Mesej dibawa oleh audio asal cikgu ("Tadika kita dah pindah ke sini… nak buka sekolah rendah juga") dan kad info.
 - Video 1 tiada muzik. Tambah lagu trending dalam app TikTok dan kecilkan "original sound".
 - Nama klinik yang menolak flyer (Video 2) sudah dikaburkan. Nombor plat kereta dielakkan melalui crop.
-- Tahun ambilan tidak dipaparkan. Dalam audio cikgu sebut "buka tahun depan", tetapi maklumat yang diberi ialah "Tahun 2026", jadi perlu disahkan dulu.
 
 Skrip render: `storyboard/tools/render.py` + `storyboard/tools/edl.py` (ffmpeg + Pillow).

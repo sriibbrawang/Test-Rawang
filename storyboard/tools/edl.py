@@ -123,13 +123,13 @@ VIDEOS["v4_ibu_bapa_rawang_stop_scroll"] = [
     seg(P_GATE, dur=4.0, vol=0.3, texts=[("hook", "Kenalkan: SRIIBB", 0, 4), ("info", "Sekolah Rendah Integrasi Islam Brainy Bunch", 0.3, 4)]),
     seg(P_WALK, dur=4.0, vol=0.3, texts=[("info", "Kurikulum KPM + DLP (Dual Language Programme)", 0.1, 4)]),
     seg(P_DENTAL_IN, dur=4.0, vol=0.3, texts=[("info", "Integrasi Islam: Kejayaan Dunia Akhirat", 0.1, 4)]),
-    seg(P_TBC_IN, t=4.0, dur=4.0, vol=0.3, texts=[("info", "Waktu sekolah: 7.30 pagi – 5.30 petang", 0.1, 4)]),
+    seg(P_TBC_IN, t=4.0, dur=4.0, vol=0.3, texts=[("info", "Waktu sekolah: 7.30 pagi – 5.00 petang", 0.1, 4)]),
     dict(clip="VID_095959", t=16.0, dur=4.0, mode="zoom", crop=(720, 1280, 100, 500), vol=0.3,
          texts=[("info", "Lokasi: Pusat Perdagangan Maisons, Rawang", 0.1, 4)]),
     seg(P_POINT, t=149.5, dur=5.5, vol=0.4, texts=[("hook", "Cikgu kami sendiri turun padang untuk kenal komuniti.", 0.2, 5.5)]),
     dict(img=IMG_A, dur=3.5, kb=0.08, texts=[("hook", "Dah dapat flyer kami?", 0.1, 3.5)]),
     seg(P_POSE, vol=0.3, texts=[("label", "Jom datang melawat!", 0.1, 2.5)]),
-    seg(P_MEDI_OUT, dur=3.5, t=57.0, vol=0.3, texts=[("label", "Tempat terhad!", 0.1, 3.5)]),
+    seg(P_MEDI_OUT, dur=3.5, t=57.0, vol=0.3, texts=[("label", "Ambilan 2027 dibuka!", 0.1, 3.5)]),
     dict(img=END, dur=8.1, kb=0.05),
 ]
 
