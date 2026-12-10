@@ -21,6 +21,7 @@
     "b05-induksi",
     "b06-faham",
     "b07-kumpulan",
+    "b07b-guru",
     "b08-cara",
     "b09-topik",
     "b10-benda",
@@ -45,7 +46,7 @@
       "start": "b05-induksi"
     },
     "s3": {
-      "description": "Permainan imposter berkumpulan: bentuk kumpulan, cara bermain dan tiga pusingan topik.",
+      "description": "Permainan imposter berkumpulan: bentuk kumpulan, arahan guru, arahan murid dan tiga pusingan tema dengan pemasa 15 minit.",
       "start": "b07-kumpulan"
     },
     "s4": {

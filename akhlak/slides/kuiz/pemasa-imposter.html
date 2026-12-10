@@ -1,0 +1,106 @@
+<title>Pemasa Imposter</title>
+<meta name="claude:search" content="A large classroom countdown timer set to 15 minutes for a group drawing game. The teacher presses start, pause or reset, or picks 5, 10 or 15 minutes. When time runs out it shows a 3, 2, 1 countdown to reveal the imposter. Labels are in Jawi script on a deep teal ground with a yellow clock face.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, classroom game for 9-year-olds
+   IDEA a big wall clock on the whiteboard that everybody can read from the back of the class
+   PICTURE a yellow ring that drains as time passes, with the minutes huge inside it
+   COLOUR deep teal ground, cream ink, sunflower yellow ring, red when time is up
+   TYPE Noto Naskh Arabic for Jawi labels and Arabic-Indic digits
+   LAYOUT one screen: title top, ring centre, buttons under it; same order on a phone */
+:root{--bg:#0E5459;--ink:#FBFAF5;--y:#F7D23E;--soft:#5FA8A0;--red:#E0574F;--deep:#0A3F43}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 'Noto Naskh Arabic','Amiri',serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,22px);padding-block:20px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));direction:rtl;text-align:center}
+h1{margin:0;font-size:clamp(28px,4.4vw,50px);line-height:1.3;color:var(--y);font-weight:700}
+.sub{margin:0;font-size:clamp(17px,2.2vw,24px);opacity:.9}
+.clock{position:relative;width:min(70vmin,560px);aspect-ratio:1}
+.clock svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.track{fill:none;stroke:var(--deep);stroke-width:16}
+.arc{fill:none;stroke:var(--y);stroke-width:16;stroke-linecap:round;transition:stroke-dashoffset .9s linear,stroke .3s}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.time{font-size:min(19vmin,150px);font-weight:700;line-height:1.1;direction:ltr;font-variant-numeric:tabular-nums}
+.state{font-size:clamp(17px,2.6vmin,26px);color:var(--y);margin:0}
+.done .arc{stroke:var(--red)}
+.done .time{color:var(--red)}
+.big{font-size:min(30vmin,240px);color:var(--y)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+button{font:inherit;font-weight:700;font-size:clamp(18px,2.4vw,24px);min-height:52px;padding:4px 26px 10px;border-radius:40px;border:3px solid var(--y);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--y) 18%,transparent)}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+button:active{transform:translateY(2px)}
+button.main{background:var(--y);color:var(--bg);min-width:180px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.preset button{font-size:clamp(16px,2vw,20px);min-height:44px;padding:2px 18px 8px;border-color:var(--soft)}
+.msg{margin:0;font-size:clamp(20px,3vw,32px);font-weight:700;background:var(--y);color:var(--bg);border-radius:40px;padding:4px 30px 10px}
+@media (prefers-reduced-motion:reduce){.arc{transition:none}}
+</style>
+
+<h1>ڤماسا ڤرماءينن ايمڤوستر</h1>
+<p class="sub">لوکيس هاڽ ساتو ݢاريسن اتاو بنتوق. جاڠن ددهکن ايدنتيتي!</p>
+
+<div class="clock" id="clock">
+  <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="88"/><circle class="arc" id="arc" cx="100" cy="100" r="88"/></svg>
+  <div class="face"><div class="time" id="time" aria-live="polite">١٥:٠٠</div><p class="state" id="state">تکن مولا</p></div>
+</div>
+
+<div class="row">
+  <button class="main" id="go" type="button">مولا</button>
+  <button id="reset" type="button">اولڠ</button>
+</div>
+<div class="row preset" id="preset">
+  <button type="button" data-m="5">٥ مينيت</button>
+  <button type="button" data-m="10">١٠ مينيت</button>
+  <button type="button" data-m="15" class="on">١٥ مينيت</button>
+</div>
+<p class="msg" id="msg" hidden>ماس تامت! دالم کيراءن ٣، بريتاهو سياڤ ايمڤوستر!</p>
+
+<script>
+{
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const pad=n=>String(n).padStart(2,'0');
+const $=id=>document.getElementById(id);
+const arc=$('arc'),tm=$('time'),st=$('state'),go=$('go'),msg=$('msg'),clock=$('clock');
+const C=2*Math.PI*88;
+arc.style.strokeDasharray=C;
+let total=15*60,left=total,timer=null,endAt=0,cd=null;
+
+function paint(){
+  tm.classList.remove('big');
+  tm.textContent=ar(pad(Math.floor(left/60))+':'+pad(left%60));
+  arc.style.strokeDashoffset=C*(1-left/total);
+}
+function stop(){clearInterval(timer);timer=null;go.textContent='مولا';}
+function tick(){
+  left=Math.max(0,Math.round((endAt-Date.now())/1000));
+  paint();
+  if(left===0){stop();finish();}
+}
+function finish(){
+  clock.classList.add('done');st.textContent='ماس تامت!';msg.hidden=false;go.textContent='مولا';
+  let n=3;tm.classList.add('big');tm.textContent=ar(n);
+  cd=setInterval(()=>{n--;if(n>0){tm.textContent=ar(n);}else{clearInterval(cd);cd=null;tm.textContent='!';st.textContent='سياڤ ايمڤوستر؟';}},1000);
+  try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3);});}catch(e){}
+}
+function reset(){
+  stop();if(cd){clearInterval(cd);cd=null;}
+  left=total;clock.classList.remove('done');msg.hidden=true;st.textContent='تکن مولا';paint();
+}
+go.addEventListener('click',()=>{
+  if(timer){stop();st.textContent='برهنتي سکجڤ';return;}
+  if(left===0)reset();
+  endAt=Date.now()+left*1000;timer=setInterval(tick,250);go.textContent='برهنتي';st.textContent='سدڠ برماءين...';
+});
+$('reset').addEventListener('click',reset);
+$('preset').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#preset button').forEach(x=>x.classList.toggle('on',x===b));
+  total=+b.dataset.m*60;reset();
+});
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();go.click();}});
+paint();
+}
+</script>

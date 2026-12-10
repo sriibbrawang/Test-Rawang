@@ -46,43 +46,87 @@ td.box { width: 70px; }
 .rowlab { grid-column: span 3; background: #0E5459; color: #F7D23E; font-size: 13px; font-weight: 700; text-align: center; direction: rtl; padding: 2px 0 5px; }
 .extra { margin-top: 8px; font-size: 13px; direction: rtl; }
 .extra table td { font-size: 13px; }
+
+.cards6 { display: grid; grid-template-columns: repeat(6, 1fr); border: 1px dashed #8A9A9B; margin-top: 6px; }
+.cards6 .card { height: 33mm; }
+.cards6 .card .w { font-size: 21px; line-height: 1.5; }
+.cards6 .card .t { font-size: 9.5px; }
+.cards6 .card .s { font-size: 9px; }
+.cards6 .rowlab { grid-column: span 6; font-size: 12px; padding: 1px 0 4px; }
+ol.steps { direction: rtl; list-style-type: arabic-indic; padding-right: 22px; font-size: 14px; line-height: 1.9; }
+ol.steps li::marker { color: #0E5459; font-weight: 700; }
+.ans td { text-align: center; font-weight: 700; }
+.frame { border: 3px solid #0E5459; border-radius: 16px; height: 168mm; margin-top: 8px; position: relative; }
+.frame span { position: absolute; top: 6px; right: 12px; font-size: 12px; color: #8A9A9B; direction: rtl; }
+.tick { display: flex; flex-direction: row-reverse; gap: 22px; font-size: 15px; direction: rtl; margin: 6px 0; align-items: center; }
+.tick i { display: inline-block; width: 16px; height: 16px; border: 2px solid #0E5459; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+.rules { display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: 6px; direction: rtl; margin-top: 6px; }
+.rules span { background: #FFF3C4; border: 1.5px solid #F7D23E; border-radius: 20px; padding: 0 10px 3px; font-size: 12px; font-weight: 700; color: #0E5459; }
+a { color: #0E5459; }
 </style></head>
 <body>
 
-<!-- Page 1: game cards -->
+<!-- Page: teacher guide -->
 <div class="page">
-<div class="top"><div><h1>کد ڤرماءينن ايمڤوستر</h1><p class="sub">اخلاق تاهون ٣ · برچاکڤ بنر (فضيلة دان عاقبة)</p></div><p class="sub">ݢونتيڠ مڠيکوت ݢاريس ڤوتوس-ڤوتوس</p></div>
-<p class="ins" style="margin-top:8px">ݢورو: ستياڤ ڤوسيڠن، بري ٥ کد ڤرکاتاءن دان ١ کد ايمڤوستر سچارا ترتوتوڤ کڤد ٦ واکيل.</p>
-<div class="cards">
-<div class="rowlab">ڤوسيڠن ١ · بندا</div>
-<div class="card"><p class="t">ڤوسيڠن ١ · بندا</p><p class="w">ڤايوڠ</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card"><p class="t">ڤوسيڠن ١ · بندا</p><p class="w">ڤايوڠ</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card"><p class="t">ڤوسيڠن ١ · بندا</p><p class="w">ڤايوڠ</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card"><p class="t">ڤوسيڠن ١ · بندا</p><p class="w">ڤايوڠ</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card"><p class="t">ڤوسيڠن ١ · بندا</p><p class="w">ڤايوڠ</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card imp"><p class="t">ڤوسيڠن ١ · بندا</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن رهسيا.</p></div>
-<div class="rowlab">ڤوسيڠن ٢ · ڤکرجاءن</div>
-<div class="card"><p class="t">ڤوسيڠن ٢ · ڤکرجاءن</p><p class="w">اهلي بومبا</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card"><p class="t">ڤوسيڠن ٢ · ڤکرجاءن</p><p class="w">اهلي بومبا</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card"><p class="t">ڤوسيڠن ٢ · ڤکرجاءن</p><p class="w">اهلي بومبا</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card"><p class="t">ڤوسيڠن ٢ · ڤکرجاءن</p><p class="w">اهلي بومبا</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card"><p class="t">ڤوسيڠن ٢ · ڤکرجاءن</p><p class="w">اهلي بومبا</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card imp"><p class="t">ڤوسيڠن ٢ · ڤکرجاءن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن رهسيا.</p></div>
-<div class="rowlab">ڤوسيڠن ٣ · ماکنن کݢمرن</div>
-<div class="card"><p class="t">ڤوسيڠن ٣ · ماکنن کݢمرن</p><p class="w">ايس کريم</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card"><p class="t">ڤوسيڠن ٣ · ماکنن کݢمرن</p><p class="w">ايس کريم</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card"><p class="t">ڤوسيڠن ٣ · ماکنن کݢمرن</p><p class="w">ايس کريم</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card"><p class="t">ڤوسيڠن ٣ · ماکنن کݢمرن</p><p class="w">ايس کريم</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card"><p class="t">ڤوسيڠن ٣ · ماکنن کݢمرن</p><p class="w">ايس کريم</p><p class="s">جاڠن سبوت ڤرکاتاءن اين!</p></div>
-<div class="card imp"><p class="t">ڤوسيڠن ٣ · ماکنن کݢمرن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن رهسيا.</p></div>
-</div>
-<div class="extra">
-<p class="ins">ڤرکاتاءن تمبهن (جک ماهو لبيه باڽق ڤوسيڠن):</p>
+<div class="top"><div><h1>ڤندوان ݢورو: ڤرماءينن ايمڤوستر</h1><p class="sub">اخلاق تاهون ٣ · برچاکڤ بنر (فضيلة دان عاقبة)</p></div><p class="sub">سوليت: جاڠن تونجوق کڤد موريد</p></div>
+<p class="sec">ڤرسدياءن سبلوم کلس برمولا</p>
+<ol class="steps">
+<li>چيتق دان ݢونتيڠ کد اوندين (هلامن ٢ هيڠݢ ٤). ليڤت ستياڤ کد سوڤايا تيدق نمڤق.</li>
+<li>سدياکن ساتو سيت کد اونتوق ستياڤ کومڤولن، ايکوت بيلڠن اهلي (ليهت جدوال).</li>
+<li>ستياڤ کومڤولن اد ١ کد ايمڤوستر سهاج. ايدنتيتي ايمڤوستر اداله رهسيا.</li>
+<li>چيتق ساتو کرتس لوکيسن (هلامن ٥) اونتوق ستياڤ کومڤولن، ستياڤ ڤوسيڠن.</li>
+<li>تتڤکن تيما، کمودين بوک ڤماسا ١٥ مينيت. اولڠ دڠن تيما لاءين جک موريد ڤرلوکن لاݢي لاتيهن.</li>
+</ol>
+<p class="sec">بيلڠن کد مڠيکوت سايز کومڤولن</p>
 <table>
-<tr><th>بندا</th><th>ڤکرجاءن</th><th>ماکنن کݢمرن</th></tr>
-<tr><td>بوتول اءير، کاسوت، جم، ڤنسيل</td><td>ݢورو، دوکتور، ڤوليس، ڤتاني</td><td>ناسي لمق، ڤيزا، روتي چناي، ساتي</td></tr>
+<tr><th>اهلي کومڤولن</th><th>کد ڤرکاتاءن</th><th>کد ايمڤوستر</th><th>چونتوه کلس</th></tr>
+<tr><td>٤ اورڠ</td><td>٣</td><td>١</td><td>٢٤ موريد = ٦ کومڤولن</td></tr>
+<tr><td>٥ اورڠ</td><td>٤</td><td>١</td><td>٣٠ موريد = ٦ کومڤولن</td></tr>
+<tr><td>٦ اورڠ</td><td>٥</td><td>١</td><td>٣٦ موريد = ٦ کومڤولن</td></tr>
 </table>
+<p class="sec">جواڤن: ڤرکاتاءن رهسيا ستياڤ کومڤولن</p>
+<table class="ans">
+<tr><th style="width:60px">کومڤولن</th><th>ڤوسيڠن ١: بندا</th><th>ڤوسيڠن ٢: ڤکرجاءن</th><th>ڤوسيڠن ٣: ماکنن کݢمرن</th></tr>
+<tr><td class="n">١</td><td>ڤايوڠ</td><td>اهلي بومبا</td><td>ايس کريم</td></tr><tr><td class="n">٢</td><td>بوتول اءير</td><td>ݢورو</td><td>ناسي لمق</td></tr><tr><td class="n">٣</td><td>کاسوت</td><td>دوکتور</td><td>ڤيزا</td></tr><tr><td class="n">٤</td><td>جم</td><td>ڤوليس</td><td>روتي چناي</td></tr><tr><td class="n">٥</td><td>ڤنسيل</td><td>ڤتاني</td><td>ساتي</td></tr><tr><td class="n">٦</td><td>بوکو</td><td>جوروتربڠ</td><td>مي ݢورڠ</td></tr>
+</table>
+<p class="sec">ارهن اونتوق موريد</p>
+<ol class="steps">
+<li>امبيل کد اوندين درڤد ݢورو.</li>
+<li>تيدق بوليه ددهکن ايدنتيتي ديري.</li>
+<li>لوکيس هاڽ ساتو ݢاريسن اتاو بنتوق.</li>
+<li>برماءين دالم ١٥ مينيت.</li>
+<li>ماس تامت!</li>
+<li>دالم کيراءن ٣، بريتاهو سياڤ ايمڤوستر!</li>
+</ol>
+<p class="ins" style="margin-top:6px">ڤماسا ١٥ مينيت: <a href="https://claude.ai/artifact/9DWHouMuS4yuSjj1Ey6nCX">https://claude.ai/artifact/9DWHouMuS4yuSjj1Ey6nCX</a></p>
+<p class="foot">براني کران بنر، تاکوت کران ساله.</p>
 </div>
+<!-- Page: cards بندا -->
+<div class="page">
+<div class="top"><div><h1>کد اوندين · ڤوسيڠن ١: بندا</h1><p class="sub">ݢونتيڠ مڠيکوت ݢاريس ڤوتوس-ڤوتوس دان ليڤت</p></div><p class="sub">ستياڤ کومڤولن: ١ ايمڤوستر سهاج</p></div>
+<p class="ins" style="margin-top:6px">کومڤولن ٥ اورڠ: ݢونا ٤ کد ڤرکاتاءن + ١ کد ايمڤوستر. کومڤولن ٦ اورڠ: ݢونا سموا ٦ کد.</p>
+<div class="cards6"><div class="rowlab">کومڤولن ١ · بندا</div><div class="card"><p class="t">کومڤولن ١ · بندا</p><p class="w">ڤايوڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ١ · بندا</p><p class="w">ڤايوڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ١ · بندا</p><p class="w">ڤايوڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ١ · بندا</p><p class="w">ڤايوڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ١ · بندا</p><p class="w">ڤايوڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ١ · بندا</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٢ · بندا</div><div class="card"><p class="t">کومڤولن ٢ · بندا</p><p class="w">بوتول اءير</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٢ · بندا</p><p class="w">بوتول اءير</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٢ · بندا</p><p class="w">بوتول اءير</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٢ · بندا</p><p class="w">بوتول اءير</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٢ · بندا</p><p class="w">بوتول اءير</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٢ · بندا</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٣ · بندا</div><div class="card"><p class="t">کومڤولن ٣ · بندا</p><p class="w">کاسوت</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٣ · بندا</p><p class="w">کاسوت</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٣ · بندا</p><p class="w">کاسوت</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٣ · بندا</p><p class="w">کاسوت</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٣ · بندا</p><p class="w">کاسوت</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٣ · بندا</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٤ · بندا</div><div class="card"><p class="t">کومڤولن ٤ · بندا</p><p class="w">جم</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٤ · بندا</p><p class="w">جم</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٤ · بندا</p><p class="w">جم</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٤ · بندا</p><p class="w">جم</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٤ · بندا</p><p class="w">جم</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٤ · بندا</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٥ · بندا</div><div class="card"><p class="t">کومڤولن ٥ · بندا</p><p class="w">ڤنسيل</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٥ · بندا</p><p class="w">ڤنسيل</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٥ · بندا</p><p class="w">ڤنسيل</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٥ · بندا</p><p class="w">ڤنسيل</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٥ · بندا</p><p class="w">ڤنسيل</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٥ · بندا</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٦ · بندا</div><div class="card"><p class="t">کومڤولن ٦ · بندا</p><p class="w">بوکو</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٦ · بندا</p><p class="w">بوکو</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٦ · بندا</p><p class="w">بوکو</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٦ · بندا</p><p class="w">بوکو</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٦ · بندا</p><p class="w">بوکو</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٦ · بندا</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div></div>
+</div>
+<!-- Page: cards ڤکرجاءن -->
+<div class="page">
+<div class="top"><div><h1>کد اوندين · ڤوسيڠن ٢: ڤکرجاءن</h1><p class="sub">ݢونتيڠ مڠيکوت ݢاريس ڤوتوس-ڤوتوس دان ليڤت</p></div><p class="sub">ستياڤ کومڤولن: ١ ايمڤوستر سهاج</p></div>
+<p class="ins" style="margin-top:6px">کومڤولن ٥ اورڠ: ݢونا ٤ کد ڤرکاتاءن + ١ کد ايمڤوستر. کومڤولن ٦ اورڠ: ݢونا سموا ٦ کد.</p>
+<div class="cards6"><div class="rowlab">کومڤولن ١ · ڤکرجاءن</div><div class="card"><p class="t">کومڤولن ١ · ڤکرجاءن</p><p class="w">اهلي بومبا</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ١ · ڤکرجاءن</p><p class="w">اهلي بومبا</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ١ · ڤکرجاءن</p><p class="w">اهلي بومبا</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ١ · ڤکرجاءن</p><p class="w">اهلي بومبا</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ١ · ڤکرجاءن</p><p class="w">اهلي بومبا</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ١ · ڤکرجاءن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٢ · ڤکرجاءن</div><div class="card"><p class="t">کومڤولن ٢ · ڤکرجاءن</p><p class="w">ݢورو</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٢ · ڤکرجاءن</p><p class="w">ݢورو</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٢ · ڤکرجاءن</p><p class="w">ݢورو</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٢ · ڤکرجاءن</p><p class="w">ݢورو</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٢ · ڤکرجاءن</p><p class="w">ݢورو</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٢ · ڤکرجاءن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٣ · ڤکرجاءن</div><div class="card"><p class="t">کومڤولن ٣ · ڤکرجاءن</p><p class="w">دوکتور</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٣ · ڤکرجاءن</p><p class="w">دوکتور</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٣ · ڤکرجاءن</p><p class="w">دوکتور</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٣ · ڤکرجاءن</p><p class="w">دوکتور</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٣ · ڤکرجاءن</p><p class="w">دوکتور</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٣ · ڤکرجاءن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٤ · ڤکرجاءن</div><div class="card"><p class="t">کومڤولن ٤ · ڤکرجاءن</p><p class="w">ڤوليس</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٤ · ڤکرجاءن</p><p class="w">ڤوليس</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٤ · ڤکرجاءن</p><p class="w">ڤوليس</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٤ · ڤکرجاءن</p><p class="w">ڤوليس</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٤ · ڤکرجاءن</p><p class="w">ڤوليس</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٤ · ڤکرجاءن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٥ · ڤکرجاءن</div><div class="card"><p class="t">کومڤولن ٥ · ڤکرجاءن</p><p class="w">ڤتاني</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٥ · ڤکرجاءن</p><p class="w">ڤتاني</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٥ · ڤکرجاءن</p><p class="w">ڤتاني</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٥ · ڤکرجاءن</p><p class="w">ڤتاني</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٥ · ڤکرجاءن</p><p class="w">ڤتاني</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٥ · ڤکرجاءن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٦ · ڤکرجاءن</div><div class="card"><p class="t">کومڤولن ٦ · ڤکرجاءن</p><p class="w">جوروتربڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٦ · ڤکرجاءن</p><p class="w">جوروتربڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٦ · ڤکرجاءن</p><p class="w">جوروتربڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٦ · ڤکرجاءن</p><p class="w">جوروتربڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٦ · ڤکرجاءن</p><p class="w">جوروتربڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٦ · ڤکرجاءن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div></div>
+</div>
+<!-- Page: cards ماکنن کݢمرن -->
+<div class="page">
+<div class="top"><div><h1>کد اوندين · ڤوسيڠن ٣: ماکنن کݢمرن</h1><p class="sub">ݢونتيڠ مڠيکوت ݢاريس ڤوتوس-ڤوتوس دان ليڤت</p></div><p class="sub">ستياڤ کومڤولن: ١ ايمڤوستر سهاج</p></div>
+<p class="ins" style="margin-top:6px">کومڤولن ٥ اورڠ: ݢونا ٤ کد ڤرکاتاءن + ١ کد ايمڤوستر. کومڤولن ٦ اورڠ: ݢونا سموا ٦ کد.</p>
+<div class="cards6"><div class="rowlab">کومڤولن ١ · ماکنن کݢمرن</div><div class="card"><p class="t">کومڤولن ١ · ماکنن کݢمرن</p><p class="w">ايس کريم</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ١ · ماکنن کݢمرن</p><p class="w">ايس کريم</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ١ · ماکنن کݢمرن</p><p class="w">ايس کريم</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ١ · ماکنن کݢمرن</p><p class="w">ايس کريم</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ١ · ماکنن کݢمرن</p><p class="w">ايس کريم</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ١ · ماکنن کݢمرن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٢ · ماکنن کݢمرن</div><div class="card"><p class="t">کومڤولن ٢ · ماکنن کݢمرن</p><p class="w">ناسي لمق</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٢ · ماکنن کݢمرن</p><p class="w">ناسي لمق</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٢ · ماکنن کݢمرن</p><p class="w">ناسي لمق</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٢ · ماکنن کݢمرن</p><p class="w">ناسي لمق</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٢ · ماکنن کݢمرن</p><p class="w">ناسي لمق</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٢ · ماکنن کݢمرن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٣ · ماکنن کݢمرن</div><div class="card"><p class="t">کومڤولن ٣ · ماکنن کݢمرن</p><p class="w">ڤيزا</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٣ · ماکنن کݢمرن</p><p class="w">ڤيزا</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٣ · ماکنن کݢمرن</p><p class="w">ڤيزا</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٣ · ماکنن کݢمرن</p><p class="w">ڤيزا</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٣ · ماکنن کݢمرن</p><p class="w">ڤيزا</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٣ · ماکنن کݢمرن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٤ · ماکنن کݢمرن</div><div class="card"><p class="t">کومڤولن ٤ · ماکنن کݢمرن</p><p class="w">روتي چناي</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٤ · ماکنن کݢمرن</p><p class="w">روتي چناي</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٤ · ماکنن کݢمرن</p><p class="w">روتي چناي</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٤ · ماکنن کݢمرن</p><p class="w">روتي چناي</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٤ · ماکنن کݢمرن</p><p class="w">روتي چناي</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٤ · ماکنن کݢمرن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٥ · ماکنن کݢمرن</div><div class="card"><p class="t">کومڤولن ٥ · ماکنن کݢمرن</p><p class="w">ساتي</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٥ · ماکنن کݢمرن</p><p class="w">ساتي</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٥ · ماکنن کݢمرن</p><p class="w">ساتي</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٥ · ماکنن کݢمرن</p><p class="w">ساتي</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٥ · ماکنن کݢمرن</p><p class="w">ساتي</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٥ · ماکنن کݢمرن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div><div class="rowlab">کومڤولن ٦ · ماکنن کݢمرن</div><div class="card"><p class="t">کومڤولن ٦ · ماکنن کݢمرن</p><p class="w">مي ݢورڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٦ · ماکنن کݢمرن</p><p class="w">مي ݢورڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٦ · ماکنن کݢمرن</p><p class="w">مي ݢورڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٦ · ماکنن کݢمرن</p><p class="w">مي ݢورڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card"><p class="t">کومڤولن ٦ · ماکنن کݢمرن</p><p class="w">مي ݢورڠ</p><p class="s">جاڠن سبوت!</p></div><div class="card imp"><p class="t">کومڤولن ٦ · ماکنن کݢمرن</p><p class="w">ايمڤوستر</p><p class="s">کامو تيدق تاهو ڤرکاتاءن.</p></div></div>
+</div>
+<!-- Page: drawing paper -->
+<div class="page">
+<div class="top"><div><h1>کرتس لوکيسن ايمڤوستر</h1><p class="sub">ستياڤ اورڠ لوکيس ساتو ݢاريسن اتاو بنتوق سهاج، برݢيلير-ݢيليرن</p></div><p class="sub">ماس: ١٥ مينيت</p></div>
+<div class="meta"><span>کومڤولن:</span><span>کلس:</span><span>ڤوسيڠن:</span></div>
+<div class="tick"><b>تيما:</b><span><i></i>بندا</span><span><i></i>ڤکرجاءن</span><span><i></i>ماکنن کݢمرن</span></div>
+<div class="frame"><span>لوکيس د سيني</span></div>
+<div class="meta" style="margin-top:12px;font-size:16px"><span>سياڤ ايمڤوستر؟</span><span>ڤرکاتاءن رهسيا:</span></div>
+<div class="rules"><span>١. امبيل کد اوندين</span><span>٢. جاڠن ددهکن ايدنتيتي</span><span>٣. لوکيس ١ ݢاريسن / بنتوق</span><span>٤. ١٥ مينيت</span><span>٥. ماس تامت</span><span>٦. کيراءن ٣: سياڤ ايمڤوستر؟</span></div>
 </div>
 
 <!-- Page 2: group worksheet -->

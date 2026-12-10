@@ -135,3 +135,9 @@ section.cream { background: #FFF8E1; }
 .tahu { background: #FCE4EF; border: 6px solid #E8789F; border-radius: 36px; padding: 24px 44px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; }
 .tree { background: #EAF5E1; border: 8px solid #6DAA3C; border-radius: 48px; padding: 26px 50px 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
 .lbl { font-size: 36px; font-weight: 700; direction: rtl; margin: 0; line-height: 1.5; color: #3F7D1C; text-align: right; }
+/* Answer grid per group */
+.ag { display: grid; grid-template-columns: repeat(3, 500px); gap: 14px 18px; direction: rtl; }
+.ag div { background: #0E5459; border: 4px dashed #F7D23E; border-radius: 24px; padding: 2px 16px 10px; text-align: center; }
+.ag .n { font-size: 28px; color: #BFD8D5; margin: 0; line-height: 1.5; direction: rtl; }
+.ag .w { font-size: 48px; color: #F7D23E; font-weight: 700; margin: 0; line-height: 1.35; direction: rtl; }
+.dot.imp { background: #C23B3E; border: 4px dashed #F7D23E; box-sizing: border-box; }
